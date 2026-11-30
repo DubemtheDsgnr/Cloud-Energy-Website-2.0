@@ -64,14 +64,32 @@
   const APPLIANCES = [['LED Bulbs', 50], ['Ceiling Fan', 75], ['Television', 120], ['Wi-Fi Router', 15], ['Refrigerator', 200], ['Laptop Charging', 65], ['Air Conditioner', 900], ['Water Pump', 750], ['Freezer', 250], ['Washing Machine', 500], ['Microwave', 600], ['Iron', 1200]];
 
   const PROJECTS = [
-    { id: 'mini-grids', name: 'Mini Grids', big: '50+', bigLabel: 'Communities powered', tags: ['Distribution power lines', 'Smart pre-paid metering', 'LiFePO4 BESS'],
-      metrics: [['Total capacity', '100MW'], ['Reliability', '99.4%'], ['Storage', 'LiFePO4 BESS']], img: 'street-03',
+    { id: 'mini-grids', name: 'Mini Grids', big: '19', bigLabel: 'Operational mini grids', tags: ['Distribution power lines', 'Smart pre-paid metering', 'LiFePO4 BESS'],
+      metrics: [['Total capacity', '1,290 kVA'], ['States', '12'], ['Status', 'All operational']], img: 'street-03',
       eyebrow: 'Mini-grids', title: 'Reliable electricity for remote communities',
       intro: 'Our mini-grid solutions bring reliable electricity to remote communities, powering homes, businesses and essential services. We combine solar power with smart technology to create sustainable local energy ecosystems.',
       cards: [['What it covers', 'Mini-grids provide whole-community power, integrating solar generation, energy storage, distribution and smart metering. They replace expensive, polluting diesel generators with clean, reliable 24/7 power.'],
         ['Solar + Storage + Smart Metering', 'A clean, reliable power supply that enables productive use of energy, business growth, improved healthcare and education, and a higher quality of life for community members.']],
-      // Selected deployments: correct list to come from the Projects department (Kenny). Format: [site, description, solar, storage, status, 'green'|'amber'|'']
-      sites: [] },
+      // Mini grid sites: official list from the Projects department (Project Mini Grid Data, Nov 2026)
+      sites: [['Amaorji', 'Isialangwa North LGA, Abia State', '100 kVA', '', 'Operational', 'green'],
+        ['Umuokeyi Mgboko', 'Obingwa LGA, Abia State', '50 kVA', '', 'Operational', 'green'],
+        ['Omor', 'Ayamelum LGA, Anambra State', '100 kVA', '153.6 kWh', 'Operational', 'green'],
+        ['Kumbotso', 'Kumbotso LGA, Kano State', '70 kVA', '150 kWh', 'Operational', 'green'],
+        ['Viu Kuthla', 'Biu LGA, Borno State', '100 kVA', '', 'Operational', 'green'],
+        ['Gurin', 'Fufore LGA, Adamawa State', '100 kVA', '100 kWh', 'Operational', 'green'],
+        ['Eziama Mgbidi', 'Agwu LGA, Enugu State', '50 kVA', '', 'Operational', 'green'],
+        ['Item Amagu', 'Ikwo LGA, Ebonyi State', '100 kVA', '180 kWh', 'Operational', 'green'],
+        ['Eka Awoke', 'Ikwo LGA, Ebonyi State', '100 kVA', '216 kWh', 'Operational', 'green'],
+        ['Abijang', 'Etung LGA, Cross River State', '60 kVA', '70 kWh', 'Operational', 'green'],
+        ['Bantaje', 'Wukari LGA, Taraba State', '60 kVA', '100 kWh', 'Operational', 'green'],
+        ['Iyionu', 'Udenu LGA, Enugu State', '50 kVA', '100 kWh', 'Operational', 'green'],
+        ['Izziogo', 'Ezza LGA, Ebonyi State', '50 kVA', '100 kWh', 'Operational', 'green'],
+        ['Jerkum', 'Dukku LGA, Gombe State', '50 kVA', '100 kWh', 'Operational', 'green'],
+        ['Gindin Dorowa', 'Wukari LGA, Taraba State', '50 kVA', '71.6 kWh', 'Operational', 'green'],
+        ['Gyanmbar', 'Dengi LGA, Plateau State', '50 kVA', '71.6 kWh', 'Operational', 'green'],
+        ['Garin Bako', 'Kaltungo LGA, Gombe State', '50 kVA', '71.6 kWh', 'Operational', 'green'],
+        ['Nguro Soye', 'Bama LGA, Borno State', '50 kVA', '71.6 kWh', 'Operational', 'green'],
+        ['Ayetoro Gbede', 'Ijimu LGA, Kogi State', '50 kVA', '71.6 kWh', 'Operational', 'green']] },
     { id: 'solar-home', name: 'Solar Home Systems', big: '10K+', bigLabel: 'Homes powered', tags: ['Rooftop PV arrays', 'Pay-as-you-go integration', 'Smart pre-paid metering'],
       metrics: [['Satisfaction rate', '98.5%'], ['Daily generation', '45 MWh'], ['Architecture', 'Lithium BESS']], img: 'sun-s02',
       eyebrow: 'Solar home systems', title: 'Affordable clean energy for individual households',
@@ -406,7 +424,7 @@
         <div style="display:grid;gap:18px">${[[I.clock, 'Cloud Pay instalments', 'A fixed initial deposit, then 3 to 18 months for 1kVA – 6.5kVA systems.'], [I.bank, 'Participating banks', 'Finance through Stanbic IBTC, Access Bank or FCMB, on each bank’s terms.'], [I.audit, 'Sized by an energy audit', 'Systems from 1kVA to 6.5kVA, matched to your actual load.']].map(b => `<div class="benefit"><span class="bi">${b[0]}</span><div><b>${b[1]}</b><p>${b[2]}</p></div></div>`).join('')}</div>
         <div><a class="btn navy lg" href="#financing">Apply for Payment Plan ${AR}</a></div></div></div></section>`
       + `<section class="sec pale"><div class="wrap">${head('Our impact', 'Power That Changes Communities', '', true)}<div class="ovgrid">
-        ${ov({ cls: 'a', href: '#projects', attrs: 'data-ptab="0"', img: PR('akwarata-powerhouse'), pill: 'Ebonyi State', stat: ['50 kW', 'hybrid solar system'], title: 'Akwarata Agbaja', text: 'A Cloud Energy hybrid solar system with battery storage serving the Akwarata Agbaja community.', go: 'View projects' })}
+        ${ov({ cls: 'a', href: '#projects', attrs: 'data-ptab="0"', img: PR('minigrid-amagu'), pill: 'Mini grid · Ebonyi State', stat: ['100 kVA', '+ 180 kWh storage'], title: 'Item Amagu Mini Grid', text: 'An operational Cloud Energy mini grid powering the Item Amagu community in Ikwo LGA.', go: 'View project' })}
         ${ov({ cls: 'w2', href: '#projects', attrs: 'data-ptab="3"', img: PR('gindin-panels'), pill: 'Rooftop solar', stat: ['200+', 'commercial installations'], title: 'Rooftop Solar', go: 'Explore' })}
         ${ov({ href: '#projects', attrs: 'data-ptab="1"', img: PR('sunbox-install'), pill: 'Homes', stat: ['10K+', 'homes'], title: 'Solar Home Systems', go: 'Explore' })}
         ${ov({ href: '#projects', attrs: 'data-ptab="2"', img: PH('zero-main'), pill: 'Pay over time', stat: ['3–18', 'months to pay'], title: 'Buy Now, Pay Later', go: 'Explore' })}</div></div></section>`
@@ -725,7 +743,7 @@
         <div class="photo" style="aspect-ratio:4/3"><img src="${REAL[p.id] ? PR(REAL[p.id]) : PH(main)}" alt="${esc(p.name)}, a Cloud Energy installation"><span class="badge">${esc(p.big)} ${esc(p.bigLabel)}</span></div></div></section>
       <section class="sec darkband"><div class="wrap"><div class="bento">${bx({ v: p.big, raw: 1, label: p.bigLabel, sub: p.name, tone: 'amber', gold: true, cls: 'tall', extra: `<div class="bars" aria-hidden="true"><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i></div>` })}${p.metrics.slice(0, 2).map((mt, i) => bx({ v: mt[1], raw: !splitVal(mt[1]), label: mt[0], tone: i ? 'blue' : 'silver' })).join('')}</div>${p.metrics[2] ? `<div class="bento3">${[p.metrics[2]].concat(p.tags.slice(0, 2).map(t => ['Includes', t])).map((mt, i) => bx({ v: mt[1], raw: 1, label: mt[0], tone: ['blue', 'amber', 'silver'][i], gold: i === 1, small: 1 })).join('')}</div>` : ''}</div></section>
       <section class="sec pale"><div class="wrap"><div class="grid ${p.cards.length === 3 ? 'g3' : 'g2'}">${p.cards.map((cd, i) => `<div class="card hov"><span class="icn">${[I.sun, I.users, I.shield][i]}</span><h3 class="h-card">${esc(cd[0])}</h3><p>${esc(cd[1])}</p></div>`).join('')}</div>
-      ${p.sites && p.sites.length ? `<div style="margin-top:56px"><div class="head"><span class="tag">Project sites</span><h2 class="h-cat">Selected deployments</h2></div><div style="display:grid;gap:12px">${p.sites.map(s => `<div class="site-row"><div class="kv"><b>${esc(s[0])}</b><span class="note">${esc(s[1])}</span></div><div class="kv"><small>Solar</small><b style="color:var(--navy)">${s[2]}</b></div><div class="kv"><small>Storage</small><b style="color:var(--navy)">${s[3]}</b></div><span class="st ${s[5]}">${esc(s[4])}</span></div>`).join('')}</div></div>` : ''}</div></section></div>
+      ${p.sites && p.sites.length ? `<div style="margin-top:56px"><div class="head"><span class="tag">Project sites</span><h2 class="h-cat">${p.id === 'mini-grids' ? 'Our Mini Grid Sites' : 'Selected deployments'}</h2><p class="lead">${p.sites.length} sites across ${new Set(p.sites.map(s => s[1].split(', ').pop())).size} states.</p></div><div class="site-list">${p.sites.map(s => `<div class="site-row"><div class="kv"><b>${esc(s[0])}</b><span class="note">${esc(s[1])}</span></div><div class="kv"><small>System size</small><b style="color:var(--navy)">${s[2]}</b></div><div class="kv">${s[3] ? `<small>Storage</small><b style="color:var(--navy)">${s[3]}</b>` : ''}</div><span class="st ${s[5]}">${esc(s[4])}</span></div>`).join('')}</div></div>` : ''}</div></section></div>
       <section class="sec livegal"><div class="wrap">${head('Live from our sites', 'Installations Across Nigeria', 'Recent mini grid and storage projects in Ebonyi and Taraba, photographed by our field teams.', true)}<div class="lgrid">${LIVE.map(([k, c, sz]) => `<figure class="${sz || ''}"><img src="${PR(k)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div></section>` + bulkBanner();
   }
 
@@ -1092,7 +1110,7 @@
   }
   function story() {
     const d = document.createElement('div'); d.className = 'lightbox'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Featured story');
-    d.innerHTML = `<div class="lb-in"><img src="${PR('akwarata-powerhouse')}" alt="Akwarata Agbaja hybrid solar system"><div class="lbt"><span class="tag">Featured story</span><h3 class="h-cat">Akwarata Agbaja, Ebonyi State</h3><p class="lead">A 50kW Cloud Energy hybrid solar system with battery storage serving the Akwarata Agbaja community.</p><div class="btns"><a class="btn" href="#projects" data-close>Explore Projects ${AR}</a><button class="btn outline" data-close>Close</button></div></div></div>`;
+    d.innerHTML = `<div class="lb-in"><img src="${PR('minigrid-amagu')}" alt="Item Amagu solar mini grid"><div class="lbt"><span class="tag">Featured story</span><h3 class="h-cat">Item Amagu Mini Grid, Ebonyi State</h3><p class="lead">A 100 kVA solar mini grid with 180 kWh of battery storage, operational and powering the Item Amagu community in Ikwo LGA.</p><div class="btns"><a class="btn" href="#projects" data-close>Explore Projects ${AR}</a><button class="btn outline" data-close>Close</button></div></div></div>`;
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.remove(); });
     document.body.appendChild(d); d.querySelector('button[data-close]').focus();
   }
