@@ -2,6 +2,9 @@
   'use strict';
   const D = window.CE_DATA;
   const IV = '?v=3';
+  // phones get lighter copies of the photos from img/m/
+  const PHONE = matchMedia('(max-width: 640px)').matches;
+  const lite = h => PHONE ? h.replace(/((?:src|href)="|url\(['"]?)img\/(?!m\/)((?:(?:cut|ph|prof|awards|ev|leaders)\/)?[\w-]+\.webp)/g, '$1img/m/$2') : h;
   const IMG = k => 'img/' + k + '.webp' + IV;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const app = document.getElementById('app');
@@ -200,12 +203,15 @@
       return true;
     } catch (e) { return false; }
   }
+  // no server on this host: hand the filled-in details to WhatsApp or the visitor's email app, addressed to Cloud Energy
+  const sendBtns = (subject, text) => `<a class="btn sm wa" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn sm" href="mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&amp;body=${encodeURIComponent(text)}">Send by email</a>`;
   function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
   function copyText(t) {
     const done = () => toast('Copied: ' + (t.length > 40 ? t.slice(0, 40) + '…' : t));
     try { navigator.clipboard.writeText(t).then(done, () => toast('Select the text and copy it')); } catch (e) { toast('Select the text and copy it'); }
   }
-  const copyLine = (txt, icon) => `<div class="copyline">${icon ? `<span class="ico">${icon}</span>` : ''}<b>${esc(txt)}</b><button class="copybtn" data-copy="${esc(txt)}">Copy</button></div>`;
+  const lineHref = t => t.includes('@') ? 'mailto:' + t : 'tel:' + t.replace(/\s/g, '');
+  const copyLine = (txt, icon) => `<div class="copyline">${icon ? `<span class="ico">${icon}</span>` : ''}<a class="cl-a" href="${lineHref(txt)}">${esc(txt)}</a><button class="copybtn" data-copy="${esc(txt)}">Copy</button></div>`;
   const specRows = rows => `<div class="spec">${rows.map(r => `<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`;
   /* eShop (eshop.com.ng): exact product page where the eShop lists the same product, otherwise the matching eShop category */
   const ESHOP = 'https://eshop.com.ng/index.php/';
@@ -343,14 +349,14 @@
     { id: 'res', icon: I.house, name: 'Residential', title: 'Residential Solar Solutions', text: 'Solar home systems from 1KVA to 5KVA, pairing hybrid inverters, LiFePO4 storage and Tier 1 panels so families keep the lights, fans and fridge running day and night.', href: '#projects', ptab: 1 },
     { id: 'ess', icon: I.battery, name: 'Energy Storage', title: 'Energy Storage Systems', text: 'Lithium batteries from 960Wh to 16.07kWh that scale in parallel, with built-in battery management and smart monitoring.', href: '#c-lithium-batteries' },
     { id: 'cni', icon: I.brief, name: 'Commercial & Industrial', title: 'Commercial & Industrial Solutions', text: 'Solar for businesses on lease-to-own or energy-as-a-service terms. Over 1,000 business systems deployed across Nigeria, from shops to hospitals.', href: '#projects', ptab: 3 },
-    { id: 'mini', icon: I.bolt, name: 'Mini Grids', title: 'Mini Grids & Rural Electrification', text: 'Hybrid mini grids with battery storage and smart metering, such as the 100KVA Viu Kutha project in Borno, powering 600+ homes.', href: '#projects', ptab: 0 },
+    { id: 'mini', icon: I.bolt, name: 'Mini Grids', title: 'Mini Grids & Rural Electrification', text: 'Hybrid mini grids with battery storage and smart metering, such as the 100KVA Viu Kuthla project in Borno, powering 600+ homes.', href: '#projects', ptab: 0 },
     { id: 'street', icon: I.bulb, name: 'Street Lighting', title: 'Solar Street Lighting', text: 'All-in-one solar street lights that improve security for schools, homes, stadiums and businesses, with no grid connection needed.', href: '#c-street-lights' }
   ];
   const SOLC = {
     res: { photo: PR('ssbu-install'), tag: 'Homes', stat: ['1–5', 'KVA', 'Solar home systems'], stat2: ['3,000+', 'Homes powered by our 2017 projects'], prod: ['hyb-s08', 'Hybrid inverters', '3.6kW – 12kW'], chips: ['Hybrid inverter', 'Lithium storage', 'Tier 1 panels', 'App monitoring'] },
     ess: { photo: PR('minigrid-bess'), tag: 'Storage', stat: ['16.07', 'kWh', 'In a single battery'], stat2: ['960Wh', 'Smallest unit, scales in parallel'], prod: ['lith-s08', 'Lithium batteries', 'LiFePO4 · 12.8V – 51.2V'], chips: ['Built-in BMS', 'Parallel ready', 'Bluetooth / Wi-Fi', 'Maintenance free'] },
     cni: { photo: PR('ssbu-shop'), tag: 'Business', stat: ['1,000', '+', 'Business systems deployed'], stat2: ['2–10 yrs', 'Lease-to-own through partner banks'], prod: ['lf-s10', 'Business inverters', '1KVA – 15KVA'], chips: ['Lease to own', 'Energy as a service', 'Shops & offices', 'Hospitals'] },
-    mini: { photo: PR('minigrid-amagu'), tag: 'Communities', stat: ['100', 'KVA', 'Viu Kutha hybrid mini grid'], stat2: ['600+', 'Homes to be electrified in Borno'], photo2: PR('borno-site'), chips: ['Solar + storage', 'Smart metering', 'Rural electrification', 'Item Amagu · Ebonyi'] },
+    mini: { photo: PR('minigrid-amagu'), tag: 'Communities', stat: ['100', 'KVA', 'Viu Kuthla hybrid mini grid'], stat2: ['600+', 'Homes to be electrified in Borno'], photo2: PR('borno-site'), chips: ['Solar + storage', 'Smart metering', 'Rural electrification', 'Item Amagu · Ebonyi'] },
     street: { photo: PR('streetlight'), tag: 'Streets', stat: ['100', '%', 'Solar powered, no grid needed'], stat2: ['All-in-one', 'Panel, battery and lamp in one unit'], photo2: PR('standalone-install'), chips: ['Schools', 'Estates', 'Stadiums', 'Business premises'] }
   };
   function solCards(x) {
@@ -518,7 +524,7 @@
     const summary = APPLIANCES.filter(([n]) => S.calc[n]).map(([n, wt]) => `${n} (${wt}W)`).join(', ');
     const list = mount.querySelector('.apl');
     if (!list) {
-      mount.innerHTML = `<div class="calc"><div class="apl"><div class="apl-h"><div><b>Your appliances</b><p>Typical wattage shown for each item.</p></div><button class="clear" data-calc-clear>Clear all</button></div><div class="apl-g">${APPLIANCES.map(([n, wt]) => `<button type="button" class="ap" data-calc="${n}" aria-pressed="false"><span class="ck">${I.check}</span><span><b>${n}</b><small>${APPL_SUB[n] || ''}</small></span><span class="w">${wt}W</span></button>`).join('')}</div></div><div class="res" id="calcRes" aria-live="polite"></div></div>`;
+      mount.innerHTML = `<div class="calc"><div class="apl"><div class="apl-h"><div><b>Your appliances</b><p>Typical wattage shown for each item.</p></div><button class="clear" data-calc-clear>Clear all</button></div><div class="apl-g short">${APPLIANCES.map(([n, wt]) => `<button type="button" class="ap" data-calc="${n}" aria-pressed="false"><span class="ck">${I.check}</span><span><b>${n}</b><small>${APPL_SUB[n] || ''}</small></span><span class="w">${wt}W</span></button>`).join('')}</div><button class="btn outline sm apl-more" type="button" data-allsites>Show all ${APPLIANCES.length} appliances</button></div><div class="res" id="calcRes" aria-live="polite"></div></div>`;
     }
     mount.querySelectorAll('.ap').forEach(b => b.setAttribute('aria-pressed', String(!!S.calc[b.dataset.calc])));
     const res = mount.querySelector('#calcRes');
@@ -636,9 +642,9 @@
   /* ---------- SERVICES ---------- */
   function services() {
     return pageHero({ img: PH('svcp-install'), crumbs: crumbs('<span>Services</span>'), tag: 'Engineering services', title: 'Energy Solutions, Engineered End to End', lede: 'Audit, design, install, support.', actions: quoteBtn('Book an Energy Audit ' + AR, 'Energy Audit') + '<a class="btn ghost-w" href="#contact">Speak with an Engineer</a>' })
-      + `<section class="statbar"><div class="wrap stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['01', 'Audit your load'], ['02', 'Design the system'], ['03', 'Install &amp; commission'], ['04', 'Maintain &amp; support']].map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></section>`
-      + `<section class="sec pale"><div class="wrap">${head('Seven services', 'One Accountable Team', '', true)}${svcGrid()}</div></section>` + specBento()
-      + SERVICES.map((s, i) => `<section class="sec${i % 2 ? ' pale' : ''}" id="svc-${s.id}"><div class="wrap split"><div class="photo" style="aspect-ratio:4/3;${i % 2 ? 'order:2' : ''}"><img src="${SVC_IMG[s.id]}" alt="${esc(s.title)}" loading="lazy"><span class="badge">${String(i + 1).padStart(2, '0')} · ${esc(s.tag)}</span></div><div style="display:grid;gap:20px"><span class="bigstat" style="font-size:64px;color:var(--border)">0${i + 1}</span><span class="tag">${esc(s.tag)}</span><h2 class="h-sec">${esc(s.title)}</h2><p class="lead">${esc(s.home)}</p><div>${quoteBtn(esc(s.cta) + ' ' + AR, s.need, s.msg || '')}</div></div></div></section>`).join('')
+      + `<section class="statbar"><div class="wrap stats">${[['01', 'Audit your load'], ['02', 'Design the system'], ['03', 'Install &amp; commission'], ['04', 'Maintain &amp; support']].map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></section>`
+      + `<section class="sec pale svc-over"><div class="wrap">${head('Seven services', 'One Accountable Team', '', true)}${svcGrid()}</div></section>` + specBento()
+      + SERVICES.map((s, i) => `<section class="sec${i % 2 ? ' pale' : ''}" id="svc-${s.id}"><div class="wrap split"><div class="photo" style="aspect-ratio:4/3;${i % 2 ? 'order:var(--flip,2)' : ''}"><img src="${SVC_IMG[s.id]}" alt="${esc(s.title)}" loading="lazy"><span class="badge">${String(i + 1).padStart(2, '0')} · ${esc(s.tag)}</span></div><div style="display:grid;gap:20px"><span class="bigstat" style="font-size:64px;color:var(--border)">0${i + 1}</span><span class="tag">${esc(s.tag)}</span><h2 class="h-sec">${esc(s.title)}</h2><p class="lead">${esc(s.home)}</p><div>${quoteBtn(esc(s.cta) + ' ' + AR, s.need, s.msg || '')}</div></div></div></section>`).join('')
       + bulkBanner();
   }
 
@@ -759,7 +765,7 @@
         <div class="photo" style="aspect-ratio:4/3"><img src="${REAL[p.id] ? PR(REAL[p.id]) : PH(main)}" alt="${esc(p.name)}, a Cloud Energy installation"><span class="badge">${esc(p.big)} ${esc(p.bigLabel)}</span></div></div></section>
       <section class="sec darkband"><div class="wrap"><div class="bento">${bx({ v: p.big, raw: 1, label: p.bigLabel, sub: p.name, tone: 'amber', gold: true, cls: 'tall', extra: `<div class="bars" aria-hidden="true"><i style="height:45%"></i><i style="height:70%"></i><i style="height:100%"></i></div>` })}${p.metrics.slice(0, 2).map((mt, i) => bx({ v: mt[1], raw: !splitVal(mt[1]), label: mt[0], tone: i ? 'blue' : 'silver' })).join('')}</div>${p.metrics[2] ? `<div class="bento3">${[p.metrics[2]].concat(p.tags.slice(0, 2).map(t => ['Includes', t])).map((mt, i) => bx({ v: mt[1], raw: 1, label: mt[0], tone: ['blue', 'amber', 'silver'][i], gold: i === 1, small: 1 })).join('')}</div>` : ''}</div></section>
       <section class="sec pale"><div class="wrap"><div class="grid ${p.cards.length === 3 ? 'g3' : 'g2'}">${p.cards.map((cd, i) => `<div class="card hov"><span class="icn">${[I.sun, I.users, I.shield][i]}</span><h3 class="h-card">${esc(cd[0])}</h3><p>${esc(cd[1])}</p></div>`).join('')}</div>
-      ${p.sites && p.sites.length ? `<div style="margin-top:56px"><div class="head"><span class="tag">Project sites</span><h2 class="h-cat">${p.id === 'mini-grids' ? 'Our Mini Grid Sites' : 'Selected deployments'}</h2><p class="lead">${p.sites.length} sites across ${new Set(p.sites.map(s => s[1].split(', ').pop())).size} states.</p></div><div class="site-list">${p.sites.map(s => `<div class="site-row"><div class="kv"><b>${esc(s[0])}</b><span class="note">${esc(s[1])}</span></div><div class="kv"><small>System size</small><b style="color:var(--navy)">${s[2]}</b></div><div class="kv">${s[3] ? `<small>Storage</small><b style="color:var(--navy)">${s[3]}</b>` : ''}</div><span class="st ${s[5]}">${esc(s[4])}</span></div>`).join('')}</div></div>` : ''}</div></section></div>
+      ${p.sites && p.sites.length ? `<div style="margin-top:56px"><div class="head"><span class="tag">Project sites</span><h2 class="h-cat">${p.id === 'mini-grids' ? 'Our Mini Grid Sites' : 'Selected deployments'}</h2><p class="lead">${p.sites.length} sites across ${new Set(p.sites.map(s => s[1].split(', ').pop())).size} states.</p></div><div class="site-list${p.sites.length > 5 ? ' short' : ''}">${p.sites.map(s => `<div class="site-row"><div class="kv"><b>${esc(s[0])}</b><span class="note">${esc(s[1])}</span></div><div class="kv"><small>System size</small><b style="color:var(--navy)">${s[2]}</b></div><div class="kv">${s[3] ? `<small>Storage</small><b style="color:var(--navy)">${s[3]}</b>` : ''}</div><span class="st ${s[5]}">${esc(s[4])}</span></div>`).join('')}</div>${p.sites.length > 5 ? `<button class="btn outline sites-more" type="button" data-allsites>Show all ${p.sites.length} sites</button>` : ''}</div>` : ''}</div></section></div>
       <section class="sec livegal"><div class="wrap">${head('Live from our sites', 'Installations Across Nigeria', 'Recent mini grid and storage projects in Ebonyi and Taraba, photographed by our field teams.', true)}<div class="lgrid">${LIVE.map(([k, c, sz]) => `<figure class="${sz || ''}"><img src="${PR(k)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></div></section>` + bulkBanner();
   }
 
@@ -878,7 +884,7 @@
   /* ---------- CONTACT ---------- */
   function contact() {
     return pageHero({ img: PH('svcp-support'), crumbs: crumbs('<span>Contact us</span>'), tag: 'Contact Cloud Energy', title: "Let's Talk Energy", lede: 'A question, a quote or a project to plan. Our team is ready to help.' })
-      + `<section class="sec pale"><div class="wrap split" style="align-items:start"><div style="display:grid;gap:20px"><div class="grid g2" style="gap:16px">${[[I.phone, 'Call us', CONTACT.phones[0]], [I.phone, 'Sales line', CONTACT.phones[1]], [I.mail, 'Email', CONTACT.email], [I.pin, 'Visit', '191 Ikorodu Road, Lagos · Branches in Abuja and Port Harcourt']].map(c => `<div class="card hov" style="padding:22px"><span class="icn">${c[0]}</span><small class="label" style="color:var(--slate)">${c[1]}</small><b style="color:var(--navy);overflow-wrap:anywhere">${esc(c[2])}</b>${c[1] !== 'Visit' ? `<button class="copybtn" style="justify-self:start" data-copy="${esc(c[2])}">Copy</button>` : `<a class="link" href="${CONTACT.maps}" target="_blank" rel="noopener">Directions ↗</a>`}</div>`).join('')}</div>
+      + `<section class="sec pale"><div class="wrap split" style="align-items:start"><div style="display:grid;gap:20px"><div class="grid g2" style="gap:16px">${[[I.phone, 'Call us', CONTACT.phones[0]], [I.phone, 'Sales line', CONTACT.phones[1]], [I.mail, 'Email', CONTACT.email], [I.pin, 'Visit', '191 Ikorodu Road, Lagos · Branches in Abuja and Port Harcourt']].map(c => `<div class="card hov" style="padding:22px"><span class="icn">${c[0]}</span><small class="label" style="color:var(--slate)">${c[1]}</small>${c[1] === 'Visit' ? `<b style="color:var(--navy)">${esc(c[2])}</b>` : ''}${c[1] !== 'Visit' ? `<a class="cl-a" href="${lineHref(c[2])}">${esc(c[2])}</a><div class="cl-btns"><a class="btn sm" href="${lineHref(c[2])}">${c[1] === 'Email' ? 'Email' : 'Call'}</a>${c[1] === 'Call us' ? `<a class="btn sm wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<button class="copybtn" data-copy="${esc(c[2])}">Copy</button></div>` : `<a class="link" href="${CONTACT.maps}" target="_blank" rel="noopener">Directions ↗</a>`}</div>`).join('')}</div>
         <div class="photo" style="aspect-ratio:16/10"><img src="${PH('store')}" alt="Cloud Energy office" loading="lazy"><span class="badge">Head office · Lagos</span></div>
         <div class="ncard"><span class="tag dark">Technical support</span><h3 class="h-card">Include these for faster help</h3><p>Product model and serial number, system capacity, a short description of the fault and your installation date.</p></div></div>
         <div class="card" style="padding:32px" id="contact-form">${formHTML('contactForm', { title: 'Send us a message' })}</div></div></section>`;
@@ -903,7 +909,7 @@
     { img: PR('ssbu-shop'), pill: 'SSBU', stat: ['1,000+', 'business solutions deployed'], title: 'Solar Solution for Business Use', text: 'Lease to own or energy as a service, in 1KVA, 2KVA, 3KVA and 5KVA sizes.' },
     { img: PR('sunbox-install'), pill: 'SSHU', stat: ['1–5KVA', 'home systems'], title: 'Solar System for Home Use', text: 'Home solar in 1KVA, 2KVA, 3.5KVA and 5KVA capacities.' },
     { img: PR('minigrid-amagu'), pill: 'Mini grid', stat: ['Item Amagu', 'Ebonyi State'], title: 'Mini Grids', text: 'Solar mini grid with battery energy storage serving the Item Amagu community.' },
-    { img: PR('borno-site'), pill: 'Rural electrification', stat: ['600+', 'homes to be electrified'], title: 'Viu Kutha, Borno State', text: '100KVA solar hybrid mini grid: 216 × 2V/500AH batteries, 300W panels and a 100KW hybrid inverter.' },
+    { img: PR('borno-site'), pill: 'Rural electrification', stat: ['600+', 'homes to be electrified'], title: 'Viu Kuthla, Borno State', text: '100KVA solar hybrid mini grid: 216 × 2V/500AH batteries, 300W panels and a 100KW hybrid inverter.' },
     { img: PR('standalone-install'), pill: 'Stand-alone projects', stat: ['2', 'Lagos facilities featured'], title: 'Stand-alone Solar', text: 'Powered Oluten Hospitality Centre, Onipanu, and Adesola General Hospital, Bariga.' },
     { img: PR('streetlight'), pill: 'Street lighting', stat: ['Safer', 'schools, homes and stadiums'], title: 'Solar Street Lighting', text: 'Solar street lights that improve security for schools, homes, stadiums and businesses.' }
   ];
@@ -918,7 +924,7 @@
         <div class="btns"><a class="btn" href="#awards">Awards &amp; Recognition ${AR}</a><a class="btn outline" href="#projects">Our Projects</a></div></div>
         <div class="gallery" style="grid-template-rows:200px 200px"><figure><img src="${PH('store')}" alt="Cloud Energy head office on Ikorodu Road, Lagos" loading="lazy"><figcaption>Head office, Lagos</figcaption></figure><figure><img src="img/awards/team.webp" alt="The Cloud Energy team at the 2026 CEO Excellence Awards" loading="lazy"></figure><figure><img src="${PR('ssbu-install')}" alt="" loading="lazy"></figure><figure><img src="${PR('borno-site')}" alt="" loading="lazy"></figure><figure><img src="${PR('standalone-install')}" alt="" loading="lazy"></figure></div></div></section>
       <section class="sec brandband"><div class="wrap"><div class="bento">
-        ${bx({ raw: 1, v: 'Our Mission', label: 'To provide affordable and reliable alternative energy solutions that create access to solar energy, energy conservation and lighting solutions across Nigeria and Africa.', tone: 'blue', cls: 'tall' })}
+        ${bx({ raw: 1, v: 'Our Mission', label: 'To provide affordable and reliable alternative energy solutions that create access to solar energy, energy conservation and lighting solutions across Nigeria and Africa.', tone: 'blue', cls: 'tall txt' })}
         ${bx({ raw: 1, v: 'Our Vision', label: 'To be the foremost provider of affordable and reliable alternative energy solutions in Nigeria and Africa.', tone: 'amber', gold: true })}
         ${bx({ raw: 1, v: 'What we do', label: 'Eco-friendly energy solutions for homes and businesses across Nigeria.', tone: 'silver' })}</div></div></section>
       <section class="sec pale"><div class="wrap">${head('Business segments', 'Where We Deliver Energy', '', true)}<div class="ovgrid">${SEGMENTS.map((s, i) => ov({ cls: i === 0 ? 'a' : i >= 4 ? 'w2' : '', href: '#projects', img: s.img, pill: s.pill, stat: s.stat, title: s.title, text: s.text, go: 'View projects' })).join('')}</div></div></section>
@@ -1000,7 +1006,7 @@
     return pageHero({ img: PH('roof-band'), crumbs: crumbs('<span>Blog</span>'), tag: 'Cloud Energy blog', title: 'Insights on Solar, Storage and Electric Mobility', lede: 'Practical guides from our engineers, project stories from the field and news from Cloud Energy.' })
       + `<section class="sec"><div class="wrap"><div class="bfeat">${postCard(feat, true)}<div class="bside"><span class="label" style="color:var(--slate)">Popular guides</span>${POSTS.filter(x => x !== feat && x.cat === 'Guides').concat(POSTS.filter(x => x !== feat && x.cat !== 'Guides')).slice(0, 4).map(x => `<a class="bmini" href="#b-${x.id}"><img src="${x.img}" alt="" loading="lazy"><span><small>${esc(x.cat)} · ${x.mins} min</small><b>${esc(x.title)}</b></span></a>`).join('')}</div></div></div></section>
       <section class="sec pale" id="all-posts"><div class="wrap">${head('All articles', 'Browse by Topic', '', true)}<div class="filters bfilters" role="group" aria-label="Filter articles by topic">${cats.map((c, i) => `<button class="fchip" data-blogcat="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('')}</div><div class="bgrid">${POSTS.map(x => postCard(x)).join('')}</div></div></section>
-      <section class="sec"><div class="wrap split" style="align-items:center"><div style="display:grid;gap:16px"><span class="tag">Ask an engineer</span><h2 class="h-sec">Have a Question We Have Not Covered?</h2><p class="lead">Send it to our team. We answer every enquiry and turn the most common questions into new guides.</p></div><div class="btns" style="justify-content:flex-end">${quoteBtn('Ask Our Engineers ' + AR, 'Other', 'I have a question for the Cloud Energy engineering team: ')}<a class="btn outline" href="#faq">Read the FAQs</a></div></div></section>`;
+      <section class="sec"><div class="wrap split" style="align-items:center"><div style="display:grid;gap:16px"><span class="tag">Ask an engineer</span><h2 class="h-sec">Have a Question We Have Not Covered?</h2><p class="lead">Send it to our team. We answer every enquiry and turn the most common questions into new guides.</p></div><div class="btns ask-btns">${quoteBtn('Ask Our Engineers ' + AR, 'Other', 'I have a question for the Cloud Energy engineering team: ')}<a class="btn outline" href="#faq">Read the FAQs</a></div></div></section>`;
   }
   function blk(b, i) {
     if (b[0] === 'h') return `<h2 id="sec-${i}">${esc(b[1])}</h2>`;
@@ -1091,7 +1097,7 @@
     else if (ROUTES[r]) html = ROUTES[r]();
     else html = home();
     const main = document.getElementById('main');
-    main.innerHTML = html;
+    main.innerHTML = lite(html);
     main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter');
     document.querySelectorAll('[data-nav]').forEach(n => n.classList.toggle('on', n.dataset.nav === navKey(r)));
     document.title = r.startsWith('b-') && postById(r.slice(2)) ? postById(r.slice(2)).title + ' · Cloud Energy Blog' : r.startsWith('p-') && D.modelById[r.slice(2)] ? D.modelById[r.slice(2)].name + ' · Cloud Energy' : r.startsWith('c-') && D.byId[r.slice(2)] ? D.byId[r.slice(2)].name + ' · Cloud Energy' : (TITLES[r] ? TITLES[r] + ' · Cloud Energy' : 'Cloud Energy');
@@ -1121,7 +1127,7 @@
     form.hidden = true; done.innerHTML = '<p class="note" role="status">Sending your details…</p>';
     const saved = await saveLead(form.id, lines);
     if (saved) done.innerHTML = `<div class="confirm" role="status" tabindex="-1"><b style="font-size:18px;color:var(--navy)">${form.id === 'careerForm' ? 'Application received' : 'Request received'}</b><p class="note">Thank you. The Cloud Energy team has your details and will get back to you. For anything urgent, call <b>${CONTACT.phones[0]}</b>.</p><div class="btns"><button class="btn outline sm" data-reset="${form.id}">Send another</button></div></div>`;
-    else done.innerHTML = `<div class="confirm" role="status" tabindex="-1"><b style="font-size:18px;color:var(--navy)">${form.id === 'careerForm' ? 'Your application is ready to send' : 'Your request is ready to send'}</b><p class="note">Copy the details and send them to <b>${CONTACT.email}</b>, or call <b>${CONTACT.phones[0]}</b>.</p><pre>${esc(summary)}</pre><div class="btns"><button class="btn sm" data-copy="${esc(summary)}">Copy details</button><button class="btn outline sm" data-reset="${form.id}">Edit</button></div></div>`;
+    else done.innerHTML = `<div class="confirm" role="status" tabindex="-1"><b style="font-size:18px;color:var(--navy)">${form.id === 'careerForm' ? 'One last step: send your application' : 'One last step: send your request'}</b><p class="note">Your details are filled in for you. Choose how to send them, then press send in the app that opens.</p><pre>${esc(summary)}</pre><div class="btns">${sendBtns(form.id === 'careerForm' ? 'Talent pool application' : 'Website enquiry', summary)}<button class="btn outline sm" data-copy="${esc(summary)}">Copy</button><button class="btn outline sm" data-reset="${form.id}">Edit</button></div></div>`;
     done.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function story() {
@@ -1151,6 +1157,7 @@
     if (t.closest('[data-story]')) { story(); return; }
     const hb = t.closest('[data-hero]'); if (hb) { goSlide(S.hero + Number(hb.dataset.hero)); startHero(); return; }
     const dot = t.closest('[data-dot]'); if (dot) { goSlide(Number(dot.dataset.dot)); startHero(); return; }
+    const as = t.closest('[data-allsites]'); if (as) { as.previousElementSibling.classList.remove('short'); as.remove(); return; }
     const pt = t.closest('[data-ptab]'); if (pt) { S.projTab = Number(pt.dataset.ptab); if (location.hash === '#projects') { e.preventDefault(); const y = t.closest('.ptabs') ? scrollY : 0; render(); window.scrollTo(0, y); } return; }
     const svc = t.closest('[data-svc]'); if (svc) { S.scrollTo = 'svc-' + svc.dataset.svc; if (location.hash === '#services') { e.preventDefault(); render(); } return; }
     const ar = t.closest('[data-area]'); if (ar) { S.area = ar.dataset.area; const sel = document.getElementById('cf-area'); if (sel) sel.value = S.area; document.getElementById('apply').scrollIntoView({ behavior: 'smooth' }); return; }
@@ -1174,23 +1181,23 @@
   document.addEventListener('mouseover', e => { const h = document.getElementById('hero'); if (h) h.classList.toggle('paused', !!e.target.closest('#hero')); });
   document.addEventListener('submit', e => {
     const f = e.target; e.preventDefault();
-    if (f.id === 'newsForm') { const v = f.querySelector('input').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('Enter a valid email address'); f.querySelector('input').focus(); return; } f.querySelector('button').disabled = true; saveLead('newsletter', ['Email: ' + v]).then(ok => { f.outerHTML = ok ? `<p role="status" style="color:var(--navy)"><b>Thanks!</b> You will hear from us about solar deals at ${esc(v)}.</p>` : `<p role="status" style="color:var(--navy)"><b>Thanks!</b> Email ${CONTACT.email} with the subject Mailing list and we will add you.</p>`; }); return; }
+    if (f.id === 'newsForm') { const v = f.querySelector('input').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('Enter a valid email address'); f.querySelector('input').focus(); return; } f.querySelector('button').disabled = true; saveLead('newsletter', ['Email: ' + v]).then(ok => { f.outerHTML = ok ? `<p role="status" style="color:var(--navy)"><b>Thanks!</b> You will hear from us about solar deals at ${esc(v)}.</p>` : `<div role="status" style="color:var(--navy)"><p><b>One last step:</b> send us your email address to join the list.</p><div class="btns" style="justify-content:center;margin-top:14px">${sendBtns('Mailing list', 'Please add me to the Cloud Energy mailing list: ' + v)}</div></div>`; }); return; }
     if (f.id === 'waitForm') {
       const n = f.querySelector('#wName'), m = f.querySelector('#wEmail');
       f.querySelectorAll('.field').forEach(x => { x.classList.remove('err'); const g = x.querySelector('.msg'); if (g) g.remove(); });
       let ok = true; [[n, !n.value.trim(), 'This field is required.'], [m, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim()), 'Enter a valid email address.']].forEach(([el, bad, msg]) => { if (bad) { ok = false; const fl = el.closest('.field'); fl.classList.add('err'); const s = document.createElement('span'); s.className = 'msg'; s.textContent = msg; fl.appendChild(s); } });
       if (!ok) return;
       const summary = `Affiliate waitlist\nName: ${n.value.trim()}\nEmail: ${m.value.trim()}` + (f.querySelector('#wPhone').value.trim() ? `\nPhone: ${f.querySelector('#wPhone').value.trim()}` : '') + (f.querySelector('#wCo').value.trim() ? `\nCompany: ${f.querySelector('#wCo').value.trim()}` : '');
-      f.hidden = true; const wd = document.getElementById('waitDone'); wd.innerHTML = '<p class="note" role="status">Adding you to the waitlist…</p>'; saveLead('waitlist', summary.split('\n').slice(1)).then(ok => { wd.innerHTML = ok ? `<div class="confirm" role="status"><b style="font-size:18px;color:var(--navy)">You're on the waitlist</b><p class="note">Thank you. We will contact you when the affiliate programme opens.</p></div>` : `<div class="confirm" role="status"><b style="font-size:18px;color:var(--navy)">You're almost on the list</b><p class="note">Copy these details and email them to <b>${CONTACT.email}</b>.</p><pre>${esc(summary)}</pre><button class="btn sm" data-copy="${esc(summary)}">Copy details</button></div>`; }); return;
+      f.hidden = true; const wd = document.getElementById('waitDone'); wd.innerHTML = '<p class="note" role="status">Adding you to the waitlist…</p>'; saveLead('waitlist', summary.split('\n').slice(1)).then(ok => { wd.innerHTML = ok ? `<div class="confirm" role="status"><b style="font-size:18px;color:var(--navy)">You're on the waitlist</b><p class="note">Thank you. We will contact you when the affiliate programme opens.</p></div>` : `<div class="confirm" role="status"><b style="font-size:18px;color:var(--navy)">One last step: send your details</b><p class="note">Choose how to send them, then press send in the app that opens.</p><pre>${esc(summary)}</pre><div class="btns">${sendBtns('Affiliate waitlist', summary)}<button class="btn outline sm" data-copy="${esc(summary)}">Copy</button></div></div>`; }); return;
     }
     handleForm(f);
   });
   document.addEventListener('input', e => {
-    if (e.target.id === 'prodSearch') { S.prodQuery = e.target.value; const pos = e.target.selectionStart; document.getElementById('main').innerHTML = products(); setupMotion(); const i = document.getElementById('prodSearch'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) {} }
+    if (e.target.id === 'prodSearch') { S.prodQuery = e.target.value; const pos = e.target.selectionStart; document.getElementById('main').innerHTML = lite(products()); setupMotion(); const i = document.getElementById('prodSearch'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) {} }
     if (e.target.id === 'faqSearch') document.getElementById('faqList').innerHTML = faqGroups(e.target.value);
   });
   document.addEventListener('change', e => {
-    if (e.target.id === 'sortSel') { const c = D.byId[location.hash.slice(3)]; if (!c) return; const ms = c.models.slice(); if (e.target.value === 'az') ms.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); document.getElementById('modelGrid').innerHTML = ms.map(pcard).join(''); }
+    if (e.target.id === 'sortSel') { const c = D.byId[location.hash.slice(3)]; if (!c) return; const ms = c.models.slice(); if (e.target.value === 'az') ms.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); document.getElementById('modelGrid').innerHTML = lite(ms.map(pcard).join('')); }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDrawer(true); document.querySelector('.lightbox')?.remove(); closeMega(); }
@@ -1216,14 +1223,14 @@
     const n = items.length;
     const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Welcome to Cloud Energy');
     const word = 'Cloud Energy'.split('').map((c, i) => `<i style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join('');
-    el.innerHTML = `<div class="intro-aurora"></div><div class="intro-lines"></div>
+    el.innerHTML = lite(`<div class="intro-aurora"></div><div class="intro-lines"></div>
       <div class="intro-stage"><div class="intro-orbit">${items.map((k, i) => {
         const ang = (i / n) * Math.PI * 2 - Math.PI / 2;
         return `<span class="intro-item" style="--ex:${Math.cos(ang).toFixed(3)};--ey:${Math.sin(ang).toFixed(3)};--sx:${(Math.cos(ang) * 2.2).toFixed(2)};--sy:${(Math.sin(ang) * 2.2).toFixed(2)};--d:${(0.35 + i * 0.07).toFixed(2)}s"><img src="img/cut/${k}.webp${IV}" alt=""></span>`;
       }).join('')}</div>
         <div class="intro-core"><svg class="intro-arc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/></svg><img class="intro-logo" src="img/logo.png" alt="Cloud Energy"></div></div>
       <div class="intro-copy"><span>Welcome to the home of</span><b>${word}</b><em>energy for a better life</em></div>
-      <button class="intro-skip" type="button">Skip</button>`;
+      <button class="intro-skip" type="button">Skip</button>`);
     document.body.appendChild(el); document.documentElement.classList.add('intro-on');
     let done = false;
     const close = () => { if (done) return; done = true; el.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(() => el.remove(), 1000); };

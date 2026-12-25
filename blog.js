@@ -45,7 +45,7 @@ window.CE_BLOG = [
       ['ul', ['Lower upfront cost per kWh.', 'Proven in large stationary banks such as mini grids, where 2V cells are wired in long strings.', 'Best kept to about 50 to 70% depth of discharge for long life, so you need more rated capacity.', 'Heavier and larger than lithium for the same usable energy.']],
       ['table', ['', 'LiFePO4 lithium', 'Lead carbon (OPzV)'], [['Usable depth of discharge', '80 to 90%', '50 to 70%'], ['Maintenance', 'None', 'None (sealed)'], ['Weight for the same usable energy', 'Lower', 'Higher'], ['Upfront cost', 'Higher', 'Lower'], ['Typical use', 'Homes, offices, shops', 'Mini grids, large stationary banks']]],
       ['h', 'Which should you choose?'],
-      ['p', 'For most homes and small businesses that cycle the battery every night, lithium costs less over its life because it lasts longer and delivers more of its rated capacity. Lead carbon makes sense for large banks where space is not tight and upfront budget matters most, as in the 216 cell bank at the Viu Kutha mini grid in Borno State.'],
+      ['p', 'For most homes and small businesses that cycle the battery every night, lithium costs less over its life because it lasts longer and delivers more of its rated capacity. Lead carbon makes sense for large banks where space is not tight and upfront budget matters most, as in the 216 cell bank at the Viu Kuthla mini grid in Borno State.'],
       ['tip', 'Whichever you choose, keep batteries in a shaded, ventilated space. Heat shortens the life of every battery chemistry.']
     ]
   },
@@ -92,14 +92,14 @@ window.CE_BLOG = [
   {
     id: 'viu-kutha-mini-grid', cat: 'Projects', mins: 5,
     img: 'img/prof/borno-site.webp',
-    title: 'Inside the Viu Kutha Solar Mini Grid, Borno State',
+    title: 'Inside the Viu Kuthla Solar Mini Grid, Borno State',
     dek: 'A 100KVA solar hybrid mini grid designed to bring reliable power to more than 600 homes, and what it shows about rural electrification.',
     cta: ['See Our Projects', 'projects'],
     body: [
       ['p', 'Millions of Nigerians live in communities the national grid does not reach. Extending power lines to remote villages is slow and expensive. Solar mini grids generate and store power locally and distribute it through a small community network.'],
       ['h', 'The system'],
       ['table', ['Component', 'Specification'], [['System size', '100KVA solar hybrid mini grid'], ['Inverter', '100KW hybrid inverter'], ['Solar array', '300W solar panels'], ['Storage', '216 × 2V 500Ah batteries'], ['Homes to be electrified', '600+']]],
-      ['figure', 'img/prof/borno-inverter.webp', 'The inverter cabinet at the Viu Kutha site, Borno State.'],
+      ['figure', 'img/prof/borno-inverter.webp', 'The inverter cabinet at the Viu Kuthla site, Borno State.'],
       ['h', 'Why storage matters'],
       ['p', 'Solar panels only produce power in daylight, but homes need light, phone charging and refrigeration after dark. The battery bank stores daytime solar energy for evening and night use, which is when a rural household uses most of its power.'],
       ['h', 'Part of a longer track record'],

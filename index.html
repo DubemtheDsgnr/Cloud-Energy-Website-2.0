@@ -1721,14 +1721,76 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   .aw-gallery figure:last-child:nth-child(even) { grid-column: 1 / -1; }
   .aw-gallery figure:last-child:nth-child(even) img { aspect-ratio: 3 / 2; }
 }
+/* ===== Mobile audit fixes (Dec 2026) ===== */
+.ask-btns { justify-content: flex-end; }
+.cl-a { font-size: 17px; font-weight: 600; color: var(--navy); text-decoration: none; overflow-wrap: anywhere; }
+.cl-a:hover { color: var(--blue); }
+.cl-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn.wa { background: #128C4A; border-color: #128C4A; color: #fff; }
+.sites-more, .apl-more { display: none; }
+@media (max-width: 640px) { .apl-more { display: flex; } }
+.fstats-grid b { white-space: nowrap; }
+@media (max-width: 640px) {
+  /* forms: 16px stops iPhone Safari zooming in */
+  .field input, .field textarea, .field select, .news input, select, input, textarea { font-size: 16px !important; }
+  /* stat cards holding words, not numbers, wrap instead of clipping */
+  .bento3 .bx-num.raw { font-size: clamp(18px, 5.2vw, 22px) !important; white-space: normal; overflow-wrap: break-word; letter-spacing: -0.02em; line-height: 1.15; }
+  .bento .bx.tall.txt { min-height: 0; }
+  /* tabs: everything visible, no hidden swipe */
+  .ptabs, .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; overflow: visible; }
+  .tabs { padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--pale); margin-bottom: 24px; }
+  .ptabs button, .tabs button { white-space: normal; min-height: 46px; padding: 8px 10px; font-size: 14px; line-height: 1.25; margin: 0; border: 0; border-radius: 8px; }
+  .tabs button[aria-selected="true"] { background: var(--blue); color: #fff; }
+  .tabs::after, .tabs .ink { display: none; }
+  .sol-tabs { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; gap: 14px 6px; }
+  .sol-tab { grid-column: span 2; } .sol-tab:nth-child(n+4) { grid-column: span 3; }
+  .sol-tab .nm { text-align: center; line-height: 1.25; }
+  /* eShop button below the product photo */
+  .pcard .pi { aspect-ratio: auto; display: grid; gap: 8px; padding: 12px; }
+  .pcard .pi img { position: static; inset: auto; width: 100%; height: 104px; }
+  .pcard .eshop-tag { position: static; opacity: 1; transform: none; text-align: center; padding: 10px 6px; font-size: 12.5px; border-radius: 8px; }
+  /* tap targets */
+  a.link, button.link { min-height: 44px; }
+  .crumbs { gap: 0 8px; align-items: center; } .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .fchip { min-height: 44px; } .copybtn, .btn.sm { min-height: 44px; }
+  .search input { min-height: 44px; }
+  .fcols ul { gap: 0; } .fcols ul a { display: flex; align-items: center; min-height: 40px; }
+  .fbot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .news .btn { min-width: 160px; }
+  /* smallest text is 12px */
+  .tag, .pill, .badge, .range, .stock, .catc .range, .pcard .stock, .st, .ap small, .fopt-tag, .fterm small, .kv small, .key small, .cbtn small, #main small:not(.bx-num small), .eshop-tag, .label, .k, .tier { font-size: 12px !important; }
+  /* shorter pages */
+  .svc-over { display: none; }
+  .split { --flip: 0; }
+  .site-list.short > :nth-child(n+6) { display: none; }
+  .sites-more { display: flex; width: 100%; justify-content: center; margin-top: 14px; }
+  .site-row { gap: 10px 16px; padding: 16px; } .site-row .st { justify-self: start; }
+  #prodBody .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #prodBody .catc { padding: 12px 12px 14px; gap: 6px; } #prodBody .catc .ci { height: 110px; } #prodBody .catc h3 { font-size: 16px; }
+  #prodBody .catc p, #prodBody .catc .icn, #prodBody .catc .ico { display: none; }
+  .filters:has([data-chip]) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-right: 40px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .filters:has([data-chip])::-webkit-scrollbar { display: none; } .filters [data-chip] { flex: none; }
+  .ap { padding: 8px 12px; min-height: 44px; } .ap small { display: none; } .apl { padding: 16px; } .apl-g { gap: 6px; } .clear { white-space: nowrap; min-height: 40px; }
+  #main > .ovgrid, .sec .ovgrid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; grid-auto-rows: auto; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin-inline: -16px; padding-inline: 16px; padding-bottom: 6px; scrollbar-width: none; }
+  .sec .ovgrid::-webkit-scrollbar { display: none; } .sec .ovgrid > * { scroll-snap-align: start; grid-column: auto !important; grid-row: auto !important; min-height: 370px; }
+  .ask-btns { justify-content: flex-start; }
+  .cl-a { display: inline-flex; align-items: center; min-height: 44px; }
+  .copyline { flex-wrap: nowrap; gap: 8px; } .copyline .cl-a { font-size: 15px; flex: 1; min-width: 0; }
+  .sec { padding-block: 40px !important; } .sec.sm { padding-block: 24px !important; }
+  .bulk { padding-block: 48px; } .news { padding-block: 40px; } .fcols { gap: 24px 20px; padding-block: 40px 24px; }
+  .bento .bx.tall:not(.txt) { min-height: 360px; }
+  .svc-over + .darkband { display: none; }
+  .apl-g.short > :nth-child(n+8) { display: none; }
+  .apl-more { width: 100%; justify-content: center; margin-top: 10px; }
+}
 </style>
 </head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
 <div id="app"><noscript><p style="padding:40px">Cloud Energy needs JavaScript enabled to show this site.</p></noscript></div>
 <script src="data.js" charset="utf-8"></script>
-<script src="blog.js" charset="utf-8"></script>
-<script src="app.js?v=5" charset="utf-8"></script>
+<script src="blog.js?v=6" charset="utf-8"></script>
+<script src="app.js?v=6" charset="utf-8"></script>
 
 </body>
 </html>
