@@ -265,7 +265,7 @@
     return `<header class="hdr" id="hdr"><div class="wrap hdr-in"><a class="logo" href="#home" aria-label="Cloud Energy home"><img src="img/logo.png" alt="Cloud Energy" width="112" height="46"></a>
       <nav class="nav" aria-label="Main">${NAV.map(([k, n, dd]) => dd ? `<button type="button" data-nav="${k}" data-mega="${k}" aria-expanded="false" aria-haspopup="true">${n}${I.chev}</button>` : `<a href="#${k}" data-nav="${k}">${n}</a>`).join('')}</nav>
       <div class="hdr-cta"><a class="btn" href="#products">Buy a Product</a>${quoteBtn('Get a Quote', '', '', 'outline')}</div>
-      <button class="burger" data-drawer aria-label="Open menu">${I.menu}</button></div><div id="megaMount"></div></header>`;
+      <button class="burger" data-drawer aria-label="Open menu" aria-expanded="false" aria-controls="drawer">${I.menu}</button></div><div id="megaMount"></div></header>`;
   }
   function megaHTML(k) {
     const top = (title, n, label, href) => `<div class="mega-top"><h3>${title} <span class="count">${n}</span></h3><a class="btn sm" href="#${href}">${label} ${AR}</a></div>`;
@@ -284,13 +284,29 @@
     mount.innerHTML = `<div class="mega" role="region" aria-label="${k} menu"><div class="wrap mega-in">${megaHTML(k)}</div></div>`;
   }
   function closeMega() { const m = document.getElementById('megaMount'); if (m) { m.innerHTML = ''; m.dataset.k = ''; } document.querySelectorAll('[data-mega]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+  function closeDrawer(restoreFocus) {
+    const d = document.querySelector('.drawer'); if (d) d.remove();
+    document.documentElement.classList.remove('menu-open');
+    document.removeEventListener('keydown', drawerKey);
+    const b = document.querySelector('#hdr .burger');
+    if (b) { b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Open menu'); b.innerHTML = I.menu; if (restoreFocus) b.focus(); }
+  }
+  function drawerKey(e) { if (e.key === 'Escape') closeDrawer(true); }
   function drawer() {
-    const d = document.createElement('div'); d.className = 'drawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Menu');
-    d.innerHTML = `<div class="drawer-p"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><img src="img/logo.png" alt="Cloud Energy" style="height:40px"><button class="burger" style="display:inline-flex;margin:0" data-close aria-label="Close menu">${I.close}</button></div>
-      <a href="#home">Home</a><a href="#products">Products</a>${D.cats.map(c => `<a class="sub" href="#c-${c.id}">${esc(c.name)}</a>`).join('')}<a href="#services">Services</a><a href="#projects">Projects</a><a href="#cloud-ride">Cloud Ride (EV)</a><a href="#financing">Cloud Financing</a><a href="#affiliates">Affiliates</a><a href="#stores">Store Locator</a><a href="#about">About Us</a><a href="#awards">Awards &amp; Recognition</a><a href="#careers">Careers</a><a href="#contact">Contact us</a>
-      <div class="btns" style="margin-top:18px"><a class="btn" href="#products">Buy a Product</a>${quoteBtn('Get a Quote', '', '', 'outline')}</div></div>`;
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]') || e.target.closest('a') || e.target.closest('[data-quote]')) d.remove(); });
-    document.body.appendChild(d); d.querySelector('a').focus();
+    if (document.querySelector('.drawer')) { closeDrawer(true); return; }
+    const cur = location.hash || '#home';
+    const L = (h, t, cls) => `<a href="${h}"${cls ? ` class="${cls}"` : ''}${cur === h ? ' aria-current="page"' : ''}>${t}</a>`;
+    const d = document.createElement('div'); d.className = 'drawer'; d.id = 'drawer';
+    d.innerHTML = `<nav class="drawer-p" aria-label="Menu">
+      ${L('#home', 'Home')}
+      <details class="dgrp"${/^#(products|c-|p-)/.test(cur) ? ' open' : ''}><summary>Products</summary><div class="dsub">${L('#products', 'All products', 'sub')}${D.cats.map(c => L('#c-' + c.id, esc(c.name), 'sub')).join('')}</div></details>
+      ${L('#services', 'Services')}${L('#projects', 'Projects')}${L('#cloud-ride', 'Cloud Ride (EV)')}${L('#financing', 'Cloud Financing')}${L('#affiliates', 'Affiliates')}${L('#stores', 'Store Locator')}${L('#about', 'About Us')}${L('#awards', 'Awards &amp; Recognition')}${L('#careers', 'Careers')}${L('#contact', 'Contact us')}
+      <div class="btns dbtns"><a class="btn" href="#products">Buy a Product</a>${quoteBtn('Get a Quote', '', '', 'outline')}</div></nav>`;
+    d.addEventListener('click', e => { if (e.target === d) closeDrawer(true); else if (e.target.closest('a') || e.target.closest('[data-quote]')) closeDrawer(false); });
+    document.body.appendChild(d); document.documentElement.classList.add('menu-open');
+    document.addEventListener('keydown', drawerKey);
+    const b = document.querySelector('#hdr .burger');
+    if (b) { b.setAttribute('aria-expanded', 'true'); b.setAttribute('aria-label', 'Close menu'); b.innerHTML = I.close; }
   }
   function bulkBanner() {
     return `<section class="bulk"><div class="wrap"><span class="out">Commercial &amp; Residential Installations</span><h2>Need Solar for Your Home, Business or Community?</h2><p>From single homes to estates, schools and factories, our engineers size, supply and install the right system for your load.</p><div class="btns" style="justify-content:center">${quoteBtn('Request Quote ' + AR, 'Commercial Solar')}<a class="btn white" href="#contact">Speak with an Engineer</a></div></div></section>`;
@@ -312,7 +328,7 @@
     const s1 = `<div class="slide" data-dark="1"><img class="bgimg" src="${PR('namu-aerial')}" alt="Commissioning day at a Cloud Energy solar mini grid" fetchpriority="high"><div class="shade"></div><div class="wrap inner"><div class="s-copy"><span class="eyebrow-chip">Cloud Energy · Established 2013</span><h1 class="h-hero">Reliable Solar Power for Homes &amp; Businesses</h1><div class="rule"></div><p>Inverters, lithium storage and Tier 1 panels, installed by engineers.</p><div class="btns"><a class="btn" href="#products">Explore Products ${AR}</a>${quoteBtn('Get a Quote', '', '', 'outline')}</div>
       <div class="s-meta"><div><small>Hybrid inverters</small><span>3.6kW – 12kW</span></div><div><small>Lithium storage</small><span>960Wh – 16.07kWh</span></div><div><small>Solar panels</small><span>Up to 620W bifacial</span></div></div></div></div></div>`;
     const s2 = `<div class="slide light-slide"><div class="split2"><div class="ph"><img src="${PR('ssbu-shop')}" alt="A shop owner running her business on Cloud Energy solar"><span class="ph-badge">Solar Access Program</span><div class="ph-cap">${I.shield}<span>Energy storage for homes and small businesses, paid over time</span></div></div><div class="pc"><div class="s-copy"><span class="eyebrow-chip amber light">Cloud Financing · SEPP</span><h1 class="h-hero">Own Your Solar System. Pay Over Time.</h1><p>Spread the cost with Cloud Pay instalments or finance through a participating bank.</p><div class="chips"><span class="chip">${I.clock}3–18 months</span><span class="chip">${I.bolt}1kVA – 6.5kVA</span><span class="chip">${I.bank}Partner banks</span></div><div class="btns"><a class="btn" href="#financing">Apply for Payment Plan ${AR}</a>${quoteBtn('Request an Energy Audit', 'Energy Audit', '', 'outline')}</div><p class="note">Terms depend on the system and finance provider.</p></div></div></div></div>`;
-    const s3 = `<div class="slide light-slide"><div class="wrap inner" style="gap:56px;justify-content:space-between"><div class="s-copy" style="max-width:560px"><span class="eyebrow-chip light">Energy Storage</span><h1 class="h-hero" style="font-size:clamp(38px,4.4vw,64px)">Lithium Storage, Built for <span style="color:var(--blue)">Your Load.</span></h1><p>LiFePO4 batteries from 12.8V to 51.2V that pair with our inverters and scale in parallel as your needs grow.</p><div class="btns"><a class="btn" href="#c-lithium-batteries">View Batteries ${AR}</a><a class="btn outline" href="#home" data-calclink>Size My System</a></div>
+    const s3 = `<div class="slide light-slide prod-slide"><div class="wrap inner" style="gap:56px;justify-content:space-between"><div class="s-copy" style="max-width:560px"><span class="eyebrow-chip light">Energy Storage</span><h1 class="h-hero" style="font-size:clamp(38px,4.4vw,64px)">Lithium Storage, Built for <span style="color:var(--blue)">Your Load.</span></h1><p>LiFePO4 batteries from 12.8V to 51.2V that pair with our inverters and scale in parallel as your needs grow.</p><div class="btns"><a class="btn" href="#c-lithium-batteries">View Batteries ${AR}</a><a class="btn outline" href="#home" data-calclink>Size My System</a></div>
       <div class="s-meta"><div><small>960Wh</small><span>Entry capacity</span></div><div><small>16.07kWh</small><span>Largest single unit</span></div><div><small>LiFePO4</small><span>Chemistry</span></div></div></div>
       <div class="prodcard-wrap"><div class="prodcard"><div class="pt">Cloud Energy · Lithium Ion Battery</div><div class="pi"><img src="${IMG('lith-s10')}" alt="Cloud Energy lithium battery"></div><div class="ps"><div><small>Planning</small><b>Load audit</b></div><div><small>Integration</small><b>Hybrid ready</b></div><div><small>Configuration</small><b>Parallel</b></div></div></div></div></div></div>`;
     const s4 = `<div class="slide light-slide"><div class="split2 wide"><div class="ph"><img src="${PH('audit')}" alt="Engineer carrying out an energy audit"><div class="ph-cap card"><span><b>Energy Audit</b>On-site load assessment</span></div></div><div class="pc"><div class="s-copy"><span class="eyebrow-chip light">Engineering Services</span><h1 class="h-hero" style="font-size:clamp(36px,4vw,60px)">Know Your Load Before You Invest.</h1><ul class="ticks"><li>Consumption, peak usage and critical loads measured</li><li>Roof, space and cable routes assessed on site</li><li>A system sized to your budget and growth plans</li></ul><div class="btns">${quoteBtn('Book an Energy Audit ' + AR, 'Energy Audit')}<a class="btn outline" href="#services">Our Services</a></div>
@@ -804,7 +820,7 @@
   const BANKS = [['Stanbic IBTC', 'img/clients/stanbic.webp'], ['Access Bank', ''], ['FCMB', '']];
   function partner() {
     return pageHero({ img: PH('svcp-training'), crumbs: crumbs('<span>Our Partners</span>'), tag: 'External partners', title: 'Our Partners', lede: 'The banks, programmes and technical partners that help us bring reliable, affordable solar power to more Nigerians.', actions: `<a class="btn" href="#financing">See Financing Options ${AR}</a>` })
-      + `<section class="sec"><div class="wrap">${head('Bank partners', 'Banks That Finance Our Customers', 'Eligible customers can spread the cost of a solar system through these banks under the Solar Easy Payment Programme.', true)}<div class="grid g3">${BANKS.map(b => `<div class="card hov bankcard">${b[1] ? `<img src="${b[1]}" alt="${esc(b[0])} logo" loading="lazy">` : `<span class="bankmark">${esc(b[0])}</span>`}<h3 class="h-card">${esc(b[0])}</h3><p>Partner bank for solar financing</p></div>`).join('')}</div></div></section>
+      + `<section class="sec"><div class="wrap">${head('Bank partners', 'Banks That Finance Our Customers', 'Eligible customers can spread the cost of a solar system through these banks under the Solar Easy Payment Programme.', true)}<div class="grid g3 bankgrid">${BANKS.map(b => `<div class="card hov bankcard">${b[1] ? `<img src="${b[1]}" alt="${esc(b[0])} logo" loading="lazy">` : `<span class="bankmark">${esc(b[0])}</span>`}<h3 class="h-card">${esc(b[0])}</h3><p>Partner bank for solar financing</p></div>`).join('')}</div></div></section>
       <section class="sec navyband"><div class="wrap">${head('Programme and technical partners', 'Programme and Technical Partners', 'Organisations we work with on rural electrification programmes and product supply.', false, true)}<div class="grid g2">${[['Universal Energy Facility (SEforALL)', 'Nominated in 2023 to deploy productive-use solar for businesses across Nigeria.'], ['Sacred Sun Hong Kong Ltd', 'Technical partner and supplier of OPzV lead carbon batteries.']].map(x => `<div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)"><h3 class="h-card" style="color:#fff">${x[0]}</h3><p style="color:#D3E2EC">${x[1]}</p></div>`).join('')}</div></div></section>` + bulkBanner();
   }
 
@@ -1177,7 +1193,7 @@
     if (e.target.id === 'sortSel') { const c = D.byId[location.hash.slice(3)]; if (!c) return; const ms = c.models.slice(); if (e.target.value === 'az') ms.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true })); document.getElementById('modelGrid').innerHTML = ms.map(pcard).join(''); }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { document.querySelector('.drawer')?.remove(); document.querySelector('.lightbox')?.remove(); closeMega(); }
+    if (e.key === 'Escape') { closeDrawer(true); document.querySelector('.lightbox')?.remove(); closeMega(); }
     const h = document.getElementById('hero'); if (h && h.contains(document.activeElement) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { goSlide(S.hero + (e.key === 'ArrowRight' ? 1 : -1)); startHero(); }
   });
   const prog = document.getElementById('prog');
@@ -1189,7 +1205,8 @@
     document.querySelectorAll('.pd-media').forEach(x => { if (x !== pm) x.style.transform = ''; });
     if (pm && e.pointerType === 'mouse' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const r = pm.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; pm.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; }
   }, { passive: true });
-  window.addEventListener('hashchange', () => { S.pdTab = 'overview'; render(); });
+  window.addEventListener('hashchange', () => { closeDrawer(false); S.pdTab = 'overview'; render(); });
+  matchMedia('(min-width: 1241px)').addEventListener('change', e => { if (e.matches) closeDrawer(false); });
 
   /* ---------- intro: logo loads, products fly in and settle around it ---------- */
   function intro() {

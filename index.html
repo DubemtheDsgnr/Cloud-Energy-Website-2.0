@@ -1614,6 +1614,92 @@ p { margin: 0; }
 .lgrid figure.wide { grid-column: span 2; }
 @media (max-width: 1000px) { .lgrid { grid-auto-rows: 180px; } }
 @media (max-width: 700px) { .lgrid { grid-auto-rows: 150px; } .lgrid figure.wide { grid-column: span 2; } }
+/* ===== Mobile polish (Dec 2026): fixed header, drop-down menu, hero media, logos, touch ===== */
+:root { --hh: 88px; }
+a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+[id] { scroll-margin-top: calc(var(--hh) + 16px); }
+@media (max-width: 1240px) {
+  :root { --hh: 76px; }
+  .hdr { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; }
+  #main { padding-top: var(--hh); }
+  .hdr .burger { transition: background .2s, border-color .2s, transform .15s; }
+  .hdr .burger[aria-expanded="true"] { background: var(--pale); border-color: #BBD3E2; }
+}
+.menu-open, .menu-open body { overflow: hidden; }
+.drawer { position: fixed; left: 0; right: 0; bottom: 0; top: calc(var(--hh) + env(safe-area-inset-top, 0px)); inset-inline: 0; z-index: 49; background: rgba(7,40,61,.45); display: block; animation: fadeIn .2s ease both; }
+.drawer-p { width: 100%; max-height: 100%; height: auto; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 24px 48px rgba(7,40,61,.18); padding: 6px max(20px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); display: grid; align-content: start; gap: 0; animation: dropIn .28s var(--ease) both; }
+@keyframes dropIn { from { transform: translateY(-12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 641px) { .drawer-p { width: min(420px, 100%); margin-left: auto; border-radius: 0 0 0 16px; } }
+.drawer-p > a, .drawer-p summary { display: flex; align-items: center; min-height: 52px; padding: 0 4px; border-bottom: 1px solid var(--border); text-decoration: none; font-weight: 500; font-size: 16px; color: var(--navy); }
+.drawer-p a[aria-current="page"] { color: var(--blue); font-weight: 600; }
+.drawer-p a:active, .drawer-p summary:active { background: var(--pale); }
+.dgrp summary { list-style: none; cursor: pointer; justify-content: space-between; }
+.dgrp summary::-webkit-details-marker { display: none; }
+.dgrp summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .25s var(--ease); margin-right: 6px; }
+.dgrp[open] summary::after { transform: rotate(225deg) translateY(-1px); }
+.dsub { display: grid; padding: 4px 0 8px; border-bottom: 1px solid var(--border); }
+.dsub a { display: flex; align-items: center; min-height: 44px; padding: 0 4px 0 18px; text-decoration: none; color: var(--slate); font-size: 15px; }
+.dbtns { margin-top: 18px; display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dbtns .btn { width: 100%; justify-content: center; }
+@media (max-width: 360px) { .dbtns { grid-template-columns: 1fr; } }
+
+/* tablet landscape: slider arrows sit at the bottom so they never cover text or the product */
+@media (max-width: 1240px) and (min-width: 961px) { .arrow { top: auto; bottom: 18px; transform: none; width: 44px; height: 44px; } .arrow:hover { transform: none; } }
+
+/* product card frame: keep the whole battery visible inside the frame at every size */
+.prodcard .pi { display: flex; align-items: center; justify-content: center; }
+.prodcard .pi img { height: auto; width: auto; max-height: 100%; max-width: 100%; }
+
+/* hero media on phones: full photo visible, no caption bar over it, battery shown */
+@media (max-width: 960px) {
+  .split2, .split2.wide { grid-template-rows: 250px 1fr; }
+  .split2 .ph img { object-position: center 30%; }
+  .ph-cap { display: none; }
+  .prod-slide .inner { flex-direction: column; justify-content: flex-start !important; align-items: stretch; gap: 22px !important; padding-top: 24px; }
+  .prod-slide .prodcard-wrap { display: flex; order: -1; flex: none; justify-content: center; }
+  .prod-slide .prodcard { max-width: 520px; }
+  .prod-slide .prodcard .pt, .prod-slide .prodcard .ps { display: none; }
+  .prod-slide .prodcard .pi { height: 200px; padding: 16px; display: flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 380px) { .split2, .split2.wide { grid-template-rows: 220px 1fr; } .prod-slide .prodcard .pi { height: 170px; } }
+
+/* partner and bank logos: one height, even spacing */
+.logo-tile img { height: 64px; width: 100%; max-height: none; object-fit: contain; }
+.fplan-banks > div, .fopt-banks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fbank { display: grid; height: 48px; padding: 0 10px; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.15; }
+.fbank img { height: 26px; width: 100%; max-width: 120px; object-fit: contain; }
+.bankcard img, .bankmark { height: 64px; }
+.bankmark { min-width: 160px; }
+@media (max-width: 640px) {
+  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .logo-tile { width: auto; height: 104px; padding: 14px 16px; }
+  .logo-tile img { height: 56px; }
+  .bankgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .bankgrid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bankcard { padding: 22px 14px; gap: 8px; }
+  .bankcard img, .bankmark { height: 52px; }
+  .bankmark { min-width: 0; width: 100%; max-width: 200px; font-size: 16px; padding: 0 10px; white-space: nowrap; }
+  .logos > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bankcard h3, .bankcard b { font-size: 16px; }
+  .bankcard p, .bankcard small { font-size: 13.5px; }
+  .fbank { font-size: 13px; padding: 0 6px; }
+}
+
+/* touch: no sticky hover lifts, clear press feedback, bigger targets */
+@media (hover: none) {
+  .btn:hover, .mcard:hover, .svc:hover, .catc:hover, .card.hov:hover, .imgcard:hover, .pcard:hover, .site-row:hover, .member:hover, .bx:hover, .cbtn:hover, .logo-tile:hover, .award:hover, .social a:hover, .rec:hover { transform: none; }
+  .svc:hover img, .catc:hover .ci img, .imgcard:hover .im img, .pcard:hover .pi img, .mcard:hover .mi img, .logo-tile:hover img, .photo:hover img, .feature:hover img, .gallery figure:hover img, .ov:hover > img, .bx:hover .bx-img, .bx:hover .bx-stage, .award:hover .aw-photo img { transform: none; }
+  .btn, .cbtn, .card.hov, .pcard, .catc, .imgcard, .svc, .ov, .bx, .award, .mcard, .logo-tile, .tcard { transition: transform .15s ease, box-shadow .2s, background .2s; }
+  .btn:active, .cbtn:active, .copybtn:active, .burger:active, .arrow:active { transform: scale(.96); }
+  .card.hov:active, .pcard:active, .catc:active, .imgcard:active, .svc:active, .ov:active, .bx:active, .award:active, .mcard:active, .logo-tile:active { transform: scale(.985); }
+}
+@media (max-width: 640px) {
+  .social a { width: 44px; height: 44px; }
+  .copybtn { min-height: 40px; padding-inline: 14px; }
+  .dots { gap: 2px; }
+  .dots button { box-sizing: content-box; padding: 9px; background-clip: content-box !important; }
+  .dots button.on::after { inset: 9px; }
+}
 </style>
 </head>
 <body>
@@ -1621,7 +1707,7 @@ p { margin: 0; }
 <div id="app"><noscript><p style="padding:40px">Cloud Energy needs JavaScript enabled to show this site.</p></noscript></div>
 <script src="data.js" charset="utf-8"></script>
 <script src="blog.js" charset="utf-8"></script>
-<script src="app.js" charset="utf-8"></script>
+<script src="app.js?v=4" charset="utf-8"></script>
 
 </body>
 </html>
