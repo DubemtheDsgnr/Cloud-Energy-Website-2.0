@@ -1700,6 +1700,27 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   .dots button { box-sizing: content-box; padding: 9px; background-clip: content-box !important; }
   .dots button.on::after { inset: 9px; }
 }
+/* phones: spec bento stacks instead of a clipped swipe row; award captions sit under the photos */
+@media (max-width: 640px) {
+  .homeflow .bento { display: grid !important; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr !important; overflow: visible; scroll-snap-type: none; margin-inline: 0; padding-inline: 0; padding-bottom: 0; gap: 12px; }
+  .homeflow .bento > * { scroll-snap-align: none; }
+  .bento .bx.tall { min-height: 420px; }
+  .bento .bx-num { font-size: clamp(48px, 15vw, 64px); }
+  .bento3 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bento3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bento3 .bx { padding: 18px 16px; min-height: 0; gap: 8px; }
+  .bento3 .bx-num { font-size: clamp(24px, 7.4vw, 30px); white-space: nowrap; }
+  .bento3 .bx-num.raw { font-size: clamp(24px, 7.4vw, 30px) !important; }
+  .bento3 .bx-lbl { font-size: 14px; line-height: 1.3; }
+  .aw-gallery { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+  .aw-gallery figure { aspect-ratio: auto; overflow: visible; border-radius: 0; display: grid; gap: 8px; align-content: start; }
+  .aw-gallery figure:first-child { grid-column: 1 / -1; aspect-ratio: auto; }
+  .aw-gallery img { aspect-ratio: 4 / 3; height: auto; border-radius: 14px; }
+  .aw-gallery figure:first-child img { aspect-ratio: 3 / 2; }
+  .aw-gallery figcaption { position: static; background: none; backdrop-filter: none; color: var(--slate); padding: 0 2px; font-size: 13.5px; line-height: 1.35; border-radius: 0; }
+  .aw-gallery figure:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .aw-gallery figure:last-child:nth-child(even) img { aspect-ratio: 3 / 2; }
+}
 </style>
 </head>
 <body>
@@ -1707,7 +1728,7 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
 <div id="app"><noscript><p style="padding:40px">Cloud Energy needs JavaScript enabled to show this site.</p></noscript></div>
 <script src="data.js" charset="utf-8"></script>
 <script src="blog.js" charset="utf-8"></script>
-<script src="app.js?v=4" charset="utf-8"></script>
+<script src="app.js?v=5" charset="utf-8"></script>
 
 </body>
 </html>
