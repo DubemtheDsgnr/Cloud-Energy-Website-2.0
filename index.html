@@ -1702,14 +1702,6 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   .bento3 .bx-num { font-size: clamp(24px, 7.4vw, 30px); white-space: nowrap; }
   .bento3 .bx-num.raw { font-size: clamp(24px, 7.4vw, 30px) !important; }
   .bento3 .bx-lbl { font-size: 14px; line-height: 1.3; }
-  .aw-gallery { grid-template-columns: 1fr 1fr; gap: 14px 12px; }
-  .aw-gallery figure { aspect-ratio: auto; overflow: visible; border-radius: 0; display: grid; gap: 8px; align-content: start; }
-  .aw-gallery figure:first-child { grid-column: 1 / -1; aspect-ratio: auto; }
-  .aw-gallery img { aspect-ratio: 4 / 3; height: auto; border-radius: 14px; }
-  .aw-gallery figure:first-child img { aspect-ratio: 3 / 2; }
-  .aw-gallery figcaption { position: static; background: none; backdrop-filter: none; color: var(--slate); padding: 0 2px; font-size: 13.5px; line-height: 1.35; border-radius: 0; }
-  .aw-gallery figure:last-child:nth-child(even) { grid-column: 1 / -1; }
-  .aw-gallery figure:last-child:nth-child(even) img { aspect-ratio: 3 / 2; }
 }
 /* ===== Mobile audit fixes (Dec 2026) ===== */
 .ask-btns { justify-content: flex-end; }
@@ -1795,6 +1787,23 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   .filters { flex-wrap: wrap; overflow: visible; }
   .filters .fchip { padding: 8px 13px; font-size: 13.5px; }
 }
+/* ===== Awards page: captions as lower thirds on the photos ===== */
+.aw-gallery figcaption, .photo.l3 .badge {
+  position: absolute; inset: auto 0 0 0; top: auto; margin: 0; width: auto; max-width: none; display: block; text-align: left;
+  padding: 11px 16px 12px; border: 0; border-top: 3px solid #F9A930; border-radius: 0;
+  background: rgba(7,40,61,.86); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+  color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+@media (max-width: 640px) {
+  .aw-gallery { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .aw-gallery figure { aspect-ratio: 4 / 3; }
+  .aw-gallery figure:first-child, .aw-gallery figure:last-child:nth-child(even) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .aw-gallery figcaption { padding: 7px 10px 8px; font-size: 13px; line-height: 1.25; border-top-width: 2px; }
+}
+@media (max-width: 480px) {
+  .aw-gallery figure:nth-child(2) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  .aw-gallery figure:nth-child(3), .aw-gallery figure:nth-child(4) { aspect-ratio: 3 / 4; }
+  .aw-gallery figure:nth-child(5):not(:last-child) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+}
 </style>
 </head>
 <body>
@@ -1802,7 +1811,7 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
 <div id="app"><noscript><p style="padding:40px">Cloud Energy needs JavaScript enabled to show this site.</p></noscript></div>
 <script src="data.js" charset="utf-8"></script>
 <script src="blog.js?v=6" charset="utf-8"></script>
-<script src="app.js?v=6" charset="utf-8"></script>
+<script src="app.js?v=7" charset="utf-8"></script>
 
 </body>
 </html>
