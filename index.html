@@ -1804,6 +1804,23 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   .aw-gallery figure:nth-child(3), .aw-gallery figure:nth-child(4) { aspect-ratio: 3 / 4; }
   .aw-gallery figure:nth-child(5):not(:last-child) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
 }
+/* ===== Mobile check fixes ===== */
+.btn.amber { color: var(--navy); }
+.cbtn.wa, .btn.wa { background: #0E7A3F; border-color: #0E7A3F; color: #fff; }
+.cbtn.wa:hover { box-shadow: 0 10px 24px rgba(14,122,63,.3); }
+@media (max-width: 640px) {
+  .dlhead { grid-template-columns: 1fr !important; gap: 18px; padding: 24px 20px; } .dlhead .btn { width: 100%; justify-content: center; }
+  .dlrow { grid-template-columns: 40px minmax(0, 1fr) !important; gap: 10px 14px; padding: 16px 0; } .dlrow .btn { grid-column: 1 / -1; width: 100%; justify-content: center; }
+  .copyline .cl-a { white-space: nowrap; font-size: clamp(13px, 3.7vw, 15px); }
+  .copyline { gap: 6px; } .copyline .copybtn { padding-inline: 8px; min-width: 44px; }
+  .ov.a p { max-height: none !important; }
+  .ride .rcat, .ride .rcat-b { grid-template-columns: minmax(0, 1fr); }
+  .rcat-cta .btn { max-width: 100%; white-space: normal; text-align: left; }
+}
+@media (max-width: 400px) { .card:has(> div > .copyline), .card:has(> .copyline) { padding: 22px 18px !important; } .rcat-b { padding: 22px 18px !important; } }
+.awhero { overflow: clip; }
+@media (max-width: 340px) { .rpow-vals > * { padding-inline: 5px !important; } .rpow-vals small { font-size: 11px; letter-spacing: -.04em; } }
+@media (max-width: 340px) { .copyline .copybtn { display: none; } .atable:has(th:nth-child(5)) :is(th, td) { overflow-wrap: anywhere; font-size: 12px; letter-spacing: -.03em; } }
 </style>
 </head>
 <body>
@@ -1811,7 +1828,7 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
 <div id="app"><noscript><p style="padding:40px">Cloud Energy needs JavaScript enabled to show this site.</p></noscript></div>
 <script src="data.js" charset="utf-8"></script>
 <script src="blog.js?v=6" charset="utf-8"></script>
-<script src="app.js?v=7" charset="utf-8"></script>
+<script src="app.js?v=8" charset="utf-8"></script>
 
 </body>
 </html>
