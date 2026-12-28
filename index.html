@@ -1537,7 +1537,7 @@ p { margin: 0; }
 .rcat-img, .rpow-img, .evimg { border-radius: 0 !important; }
 .navyband .card, .darkband .card { box-shadow: none; }
 
-/* ===== Tighter mobile rhythm and swipeable homepage rows ===== */
+/* ===== Tighter mobile rhythm ===== */
 @media (max-width: 700px) {
   .sec, .rsec, .rlight { padding-block: 52px !important; }
   .sec.sm { padding-block: 40px !important; }
@@ -1545,18 +1545,8 @@ p { margin: 0; }
   .rhead { margin-bottom: 28px; }
   .h-sec, .rhead h2, .rs-text h2 { font-size: clamp(26px, 7.4vw, 34px) !important; }
   .lead, .rhead p, .rs-text p { font-size: 16px !important; }
-  .homeflow .cat-grid, .homeflow .ovgrid, .homeflow .testi-grid, .homeflow .field-grid, .homeflow .bento, .homeflow .hp-photos, .ride .rcats, .ride .rpower {
-    display: grid !important; grid-template-columns: none !important; grid-template-rows: none !important; grid-auto-flow: column; grid-auto-columns: 80%;
-    gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(16px, env(safe-area-inset-left, 0px));
-    margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-bottom: 6px; scrollbar-width: none; }
-  .homeflow .cat-grid::-webkit-scrollbar, .homeflow .ovgrid::-webkit-scrollbar, .homeflow .testi-grid::-webkit-scrollbar, .homeflow .field-grid::-webkit-scrollbar, .homeflow .bento::-webkit-scrollbar, .homeflow .hp-photos::-webkit-scrollbar, .ride .rcats::-webkit-scrollbar, .ride .rpower::-webkit-scrollbar { display: none; }
-  .homeflow .cat-grid > *, .homeflow .ovgrid > *, .homeflow .testi-grid > *, .homeflow .field-grid > *, .homeflow .bento > *, .homeflow .hp-photos > *, .ride .rcats > *, .ride .rpower > * { scroll-snap-align: start; grid-column: auto !important; grid-row: auto !important; min-width: 0; }
-  .homeflow .field-grid, .homeflow .hp-photos { grid-auto-columns: 62%; }
-  .homeflow .field-grid > * { aspect-ratio: 4 / 5; }
-  .homeflow .hp-photos .hp-big img { aspect-ratio: 4 / 5; }
   .ride .rcat.wide { grid-template-columns: minmax(0, 1fr); }
   .ride .rcat.wide .rcat-img { min-height: 0; aspect-ratio: 16 / 10; }
-  .swipe-hint { display: flex; }
 }
 .swipe-hint { display: none; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin: -16px 0 14px; }
 
@@ -1768,11 +1758,7 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   #prodBody .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   #prodBody .catc { padding: 12px 12px 14px; gap: 6px; } #prodBody .catc .ci { height: 110px; } #prodBody .catc h3 { font-size: 16px; }
   #prodBody .catc p, #prodBody .catc .icn, #prodBody .catc .ico { display: none; }
-  .filters:has([data-chip]) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-right: 40px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .filters:has([data-chip])::-webkit-scrollbar { display: none; } .filters [data-chip] { flex: none; }
   .ap { padding: 8px 12px; min-height: 44px; } .ap small { display: none; } .apl { padding: 16px; } .apl-g { gap: 6px; } .clear { white-space: nowrap; min-height: 40px; }
-  #main > .ovgrid, .sec .ovgrid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; grid-auto-rows: auto; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin-inline: -16px; padding-inline: 16px; padding-bottom: 6px; scrollbar-width: none; }
-  .sec .ovgrid::-webkit-scrollbar { display: none; } .sec .ovgrid > * { scroll-snap-align: start; grid-column: auto !important; grid-row: auto !important; min-height: 370px; }
   .ask-btns { justify-content: flex-start; }
   .cl-a { display: inline-flex; align-items: center; min-height: 44px; }
   .copyline { flex-wrap: nowrap; gap: 8px; } .copyline .cl-a { font-size: 15px; flex: 1; min-width: 0; }
@@ -1782,6 +1768,32 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
   .svc-over + .darkband { display: none; }
   .apl-g.short > :nth-child(n+8) { display: none; }
   .apl-more { width: 100%; justify-content: center; margin-top: 10px; }
+}
+/* ===== Phones: no sideways swiping, everything scrolls down the page ===== */
+@media (max-width: 640px) {
+  .ovgrid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .ovgrid > * { grid-column: auto; grid-row: auto; min-height: 250px !important; }
+  .ovgrid:has(> :nth-child(7)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ovgrid:has(> :nth-child(7)) > :first-child { grid-column: 1 / -1; }
+  .ovgrid:has(> :nth-child(7)) > :not(:first-child) { min-height: 200px !important; padding: 16px 14px; }
+  .ovgrid:has(> :nth-child(7)) > :not(:first-child) h3 { font-size: 17px; }
+  .ovgrid:has(> :nth-child(7)) > :not(:first-child) p { display: none; }
+  .homeflow .cat-grid, #prodBody .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .homeflow .catc { padding: 12px 12px 14px; gap: 6px; } .homeflow .catc .ci { height: 110px; } .homeflow .catc h3 { font-size: 16px; }
+  .homeflow .catc p, .homeflow .catc .icn, .homeflow .catc .ico { display: none; }
+  .ovgrid:has(> :nth-child(7)) > :not(:first-child) .pill { display: none; }
+  .ovgrid > .ov.a { min-height: 320px !important; }
+  .homeflow .cat-grid + *, .homeflow .ovgrid + *, .homeflow .field-grid + * { margin-top: 24px !important; }
+  .homeflow .testi-grid { grid-template-columns: 1fr; gap: 12px; }
+  .homeflow .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; gap: 12px; }
+  .homeflow .field-grid > * { grid-column: auto !important; grid-row: auto !important; }
+  .homeflow .hp-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .homeflow .hp-photos > :first-child { grid-column: 1 / -1; grid-row: auto; } .homeflow .hp-photos > :first-child img { aspect-ratio: 3 / 2; }
+  .ride .rcats, .ride .rpower { grid-template-columns: 1fr; gap: 12px; }
+  .atable { overflow-x: visible; } .atable table { width: 100%; min-width: 0 !important; table-layout: auto; } .atable th, .atable td { padding: 10px 8px !important; font-size: 13px; white-space: normal !important; }
+  .atable:has(th:nth-child(5)) :is(th, td) { padding: 9px 2px !important; font-size: 12px; letter-spacing: -0.01em; } .atable:has(th:nth-child(5)) :is(th, td):first-child { padding-left: 8px !important; }
+  .filters { flex-wrap: wrap; overflow: visible; }
+  .filters .fchip { padding: 8px 13px; font-size: 13.5px; }
 }
 </style>
 </head>
