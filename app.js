@@ -188,7 +188,7 @@
   const CAT_ICON = { 'hybrid-inverters': I.inverter, 'home-inverters': I.inverter, 'lithium-batteries': I.battery, 'solar-panels': I.panel, 'charge-controllers': I.bolt, sunbox: I.sun, fans: I.fan, 'cold-storage': I.snow, 'led-lighting': I.bulb, 'street-lights': I.bulb, 'energy-storage-bundle': I.box, 'inverter-bundles': I.box };
   const SVC_IMG = { 'energy-audit': PH('audit'), 'site-assessment': PH('svcp-site'), 'system-design': PH('svcp-design'), installation: PH('svcp-install'), maintenance: PH('svcp-maint'), 'technical-support': PH('svcp-support'), training: PH('svcp-training') };
   const PROJ_IMG = { 'mini-grids': ['mini-main', 'mini-main'], 'solar-home': ['shs-main', 'shs-band'], 'cloud-zero': ['zero-main', 'zero-band'], rooftop: ['rooftop', 'roof-band'] };
-  const SOCIAL = [['Facebook', I.fb, 'https://www.facebook.com/cloudenergyng'], ['X (Twitter)', I.tw, 'https://x.com/cloudenergyng'], ['Instagram', I.ig, 'https://www.instagram.com/cloudenergyng'], ['LinkedIn', I.li, 'https://www.linkedin.com/search/results/all/?keywords=Cloud%20Energy%20Photoelectric'], ['YouTube', I.yt, 'https://www.youtube.com/results?search_query=Cloud+Energy+Photoelectric']];
+  const SOCIAL = [['Facebook', I.fb, 'https://www.facebook.com/cloudenergyng'], ['X (Twitter)', I.tw, 'https://x.com/cloudenergyng'], ['Instagram', I.ig, 'https://www.instagram.com/cloudenergyng'], ['LinkedIn', I.li, 'https://www.linkedin.com/company/cloud-energy-photoelectric-limited/'], ['YouTube', I.yt, 'https://www.youtube.com/@cloudenergyphotoelectriclt3080']];
 
   /* ---------- helpers ---------- */
   const allModels = () => D.cats.flatMap(c => c.models);
@@ -349,14 +349,14 @@
     { id: 'res', icon: I.house, name: 'Residential', title: 'Residential Solar Solutions', text: 'Solar home systems from 1KVA to 5KVA, pairing hybrid inverters, LiFePO4 storage and Tier 1 panels so families keep the lights, fans and fridge running day and night.', href: '#projects', ptab: 1 },
     { id: 'ess', icon: I.battery, name: 'Energy Storage', title: 'Energy Storage Systems', text: 'Lithium batteries from 960Wh to 16.07kWh that scale in parallel, with built-in battery management and smart monitoring.', href: '#c-lithium-batteries' },
     { id: 'cni', icon: I.brief, name: 'Commercial & Industrial', title: 'Commercial & Industrial Solutions', text: 'Solar for businesses on lease-to-own or energy-as-a-service terms. Over 1,000 business systems deployed across Nigeria, from shops to hospitals.', href: '#projects', ptab: 3 },
-    { id: 'mini', icon: I.bolt, name: 'Mini Grids', title: 'Mini Grids & Rural Electrification', text: 'Hybrid mini grids with battery storage and smart metering, such as the 100KVA Viu Kuthla project in Borno, powering 600+ homes.', href: '#projects', ptab: 0 },
+    { id: 'mini', icon: I.bolt, name: 'Mini Grids', title: 'Mini Grids & Rural Electrification', text: 'Hybrid mini grids with battery storage and smart metering, such as the 100KVA Viu Kuthla project in Borno, designed to power 600+ homes.', href: '#projects', ptab: 0 },
     { id: 'street', icon: I.bulb, name: 'Street Lighting', title: 'Solar Street Lighting', text: 'All-in-one solar street lights that improve security for schools, homes, stadiums and businesses, with no grid connection needed.', href: '#c-street-lights' }
   ];
   const SOLC = {
     res: { photo: PR('ssbu-install'), tag: 'Homes', stat: ['1–5', 'KVA', 'Solar home systems'], stat2: ['3,000+', 'Homes powered by our 2017 projects'], prod: ['hyb-s08', 'Hybrid inverters', '3.6kW – 12kW'], chips: ['Hybrid inverter', 'Lithium storage', 'Tier 1 panels', 'App monitoring'] },
     ess: { photo: PR('minigrid-bess'), tag: 'Storage', stat: ['16.07', 'kWh', 'In a single battery'], stat2: ['960Wh', 'Smallest unit, scales in parallel'], prod: ['lith-s08', 'Lithium batteries', 'LiFePO4 · 12.8V – 51.2V'], chips: ['Built-in BMS', 'Parallel ready', 'Bluetooth / Wi-Fi', 'Maintenance free'] },
     cni: { photo: PR('ssbu-shop'), tag: 'Business', stat: ['1,000', '+', 'Business systems deployed'], stat2: ['2–10 yrs', 'Lease-to-own through partner banks'], prod: ['lf-s10', 'Business inverters', '1KVA – 15KVA'], chips: ['Lease to own', 'Energy as a service', 'Shops & offices', 'Hospitals'] },
-    mini: { photo: PR('minigrid-amagu'), tag: 'Communities', stat: ['100', 'KVA', 'Viu Kuthla hybrid mini grid'], stat2: ['600+', 'Homes to be electrified in Borno'], photo2: PR('borno-site'), chips: ['Solar + storage', 'Smart metering', 'Rural electrification', 'Item Amagu · Ebonyi'] },
+    mini: { photo: PR('minigrid-amagu'), tag: 'Communities', stat: ['100', 'KVA', 'Viu Kuthla hybrid mini grid'], stat2: ['600+', 'Homes it is designed to power'], photo2: PR('borno-site'), chips: ['Solar + storage', 'Smart metering', 'Rural electrification', 'Item Amagu · Ebonyi'] },
     street: { photo: PR('streetlight'), tag: 'Streets', stat: ['100', '%', 'Solar powered, no grid needed'], stat2: ['All-in-one', 'Panel, battery and lamp in one unit'], photo2: PR('standalone-install'), chips: ['Schools', 'Estates', 'Stadiums', 'Business premises'] }
   };
   function solCards(x) {
@@ -909,7 +909,7 @@
     { img: PR('ssbu-shop'), pill: 'SSBU', stat: ['1,000+', 'business solutions deployed'], title: 'Solar Solution for Business Use', text: 'Lease to own or energy as a service, in 1KVA, 2KVA, 3KVA and 5KVA sizes.' },
     { img: PR('sunbox-install'), pill: 'SSHU', stat: ['1–5KVA', 'home systems'], title: 'Solar System for Home Use', text: 'Home solar in 1KVA, 2KVA, 3.5KVA and 5KVA capacities.' },
     { img: PR('minigrid-amagu'), pill: 'Mini grid', stat: ['Item Amagu', 'Ebonyi State'], title: 'Mini Grids', text: 'Solar mini grid with battery energy storage serving the Item Amagu community.' },
-    { img: PR('borno-site'), pill: 'Rural electrification', stat: ['600+', 'homes to be electrified'], title: 'Viu Kuthla, Borno State', text: '100KVA solar hybrid mini grid: 216 × 2V/500AH batteries, 300W panels and a 100KW hybrid inverter.' },
+    { img: PR('borno-site'), pill: 'Rural electrification', stat: ['600+', 'homes it is designed to power'], title: 'Viu Kuthla, Borno State', text: '100KVA solar hybrid mini grid: 216 × 2V/500AH batteries, 300W panels and a 100KW hybrid inverter.' },
     { img: PR('standalone-install'), pill: 'Stand-alone projects', stat: ['2', 'Lagos facilities featured'], title: 'Stand-alone Solar', text: 'Powered Oluten Hospitality Centre, Onipanu, and Adesola General Hospital, Bariga.' },
     { img: PR('streetlight'), pill: 'Street lighting', stat: ['Safer', 'schools, homes and stadiums'], title: 'Solar Street Lighting', text: 'Solar street lights that improve security for schools, homes, stadiums and businesses.' }
   ];

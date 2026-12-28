@@ -16,8 +16,8 @@
   --navy: #0A3D5C;      /* headings, navigation, dark sections */
   --navy-2: #0D4A6F;
   --navy-deep: #07283D;
-  --blue: #1190C8;      /* primary actions and accents */
-  --blue-2: #0E7DAF;
+  --blue: #0B78AB;      /* primary actions and accents */
+  --blue-2: #09658F;
   --amber: #F9A930;     /* promotions and emphasis */
   --green: #23984A;     /* stock and positive states */
   --white: #FFFFFF;
@@ -1821,14 +1821,21 @@ a, button, summary, label, [role="button"] { -webkit-tap-highlight-color: transp
 .awhero { overflow: clip; }
 @media (max-width: 340px) { .rpow-vals > * { padding-inline: 5px !important; } .rpow-vals small { font-size: 11px; letter-spacing: -.04em; } }
 @media (max-width: 340px) { .copyline .copybtn { display: none; } .atable:has(th:nth-child(5)) :is(th, td) { overflow-wrap: anywhere; font-size: 12px; letter-spacing: -.03em; } }
+/* ===== Readable contrast on small text and buttons ===== */
+.stock, .pcard .stock, .kv .stock { color: #1A7A3A !important; }
+.ap[aria-pressed="true"] .w, .ap.on .w { color: var(--blue-2); }
+.slide:not(.light-slide) .s-meta small { color: #8FD3F4; }
+.bx:not(.gold) .bx-sub .up { color: #4DBBEA; }
+.ride .btn.amber { background: var(--blue) !important; border-color: var(--blue) !important; }
+.ride .btn.amber:hover { background: var(--blue-2) !important; border-color: var(--blue-2) !important; }
 </style>
 </head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
 <div id="app"><noscript><p style="padding:40px">Cloud Energy needs JavaScript enabled to show this site.</p></noscript></div>
 <script src="data.js" charset="utf-8"></script>
-<script src="blog.js?v=6" charset="utf-8"></script>
-<script src="app.js?v=8" charset="utf-8"></script>
+<script src="blog.js?v=7" charset="utf-8"></script>
+<script src="app.js?v=9" charset="utf-8"></script>
 
 </body>
 </html>

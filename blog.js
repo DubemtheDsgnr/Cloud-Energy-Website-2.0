@@ -98,7 +98,7 @@ window.CE_BLOG = [
     body: [
       ['p', 'Millions of Nigerians live in communities the national grid does not reach. Extending power lines to remote villages is slow and expensive. Solar mini grids generate and store power locally and distribute it through a small community network.'],
       ['h', 'The system'],
-      ['table', ['Component', 'Specification'], [['System size', '100KVA solar hybrid mini grid'], ['Inverter', '100KW hybrid inverter'], ['Solar array', '300W solar panels'], ['Storage', '216 × 2V 500Ah batteries'], ['Homes to be electrified', '600+']]],
+      ['table', ['Component', 'Specification'], [['System size', '100KVA solar hybrid mini grid'], ['Inverter', '100KW hybrid inverter'], ['Solar array', '300W solar panels'], ['Storage', '216 × 2V 500Ah batteries'], ['Homes it is designed to power', '600+']]],
       ['figure', 'img/prof/borno-inverter.webp', 'The inverter cabinet at the Viu Kuthla site, Borno State.'],
       ['h', 'Why storage matters'],
       ['p', 'Solar panels only produce power in daylight, but homes need light, phone charging and refrigeration after dark. The battery bank stores daytime solar energy for evening and night use, which is when a rural household uses most of its power.'],
